@@ -16,7 +16,6 @@
 ---
 
 > 대상 게임: **Wartales** (Shiro Games), v1.0.48274 (P2P)
-> 설치 경로: `C:\Games\Wartales.v1.0.48274-P2P`
 > 수정 대상: `res.pak` 내 **`lang/export_ko.xml`** + **`lang/texts_ko.xml`**
 >   - `export_ko.xml`: 시트+id 노드 통째 교체 — **총 414개 노드** (이 중 **359개**가 조사 교정 노드)
 >   - `texts_ko.xml`: `//t[@id]` xpath 노드 통째 교체 — **총 15개 노드**
@@ -347,7 +346,7 @@ patched texts_ko.xml well-formed: OK · texts 중복 id 대상 검증: OK
 v3는 `texts_ko.xml` 을 건드리므로, **마스킹 정규식이 `</?::[^<>]*::>`(여는/닫는 태그 모두)** 인 WTMM이 필요하다. (v2 §9 참조)
 
 ### 적용
-- **실사용(인게임) 폴더**: `C:\Games\WTMM` / **빌드 공간**: `C:\k8\WTMM`
+- **실사용(인게임) 폴더**: `WTMM` / **빌드 공간**: 별도의 `WTMM` 사본
   - ⚠️ 재빌드 시 **두 곳 모두** exe를 갱신해야 인게임에 반영된다.
 - WTMM 실행 → `한국어오역수정 v3` 체크 → **[변경 적용]** → 게임 실행.
 - v2/`v1.2.0`이 설치돼 있으면 **먼저 Off/Uninstall** 후 v3 적용.

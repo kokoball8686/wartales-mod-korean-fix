@@ -16,7 +16,6 @@ A Korean translation patch that auto-corrects particle markers (이/가, 을/를
 ---
 
 > Target game: **Wartales** (Shiro Games), v1.0.48274 (P2P)
-> Install path: `C:\Games\Wartales.v1.0.48274-P2P`
 > Targets: **`lang/export_ko.xml`** + **`lang/texts_ko.xml`** inside `res.pak`
 >   - `export_ko.xml`: replace whole sheet+id nodes — **414 nodes total** (of which **359** are particle-fix nodes)
 >   - `texts_ko.xml`: replace whole `//t[@id]` xpath nodes — **15 nodes total**
@@ -334,7 +333,7 @@ patched texts_ko.xml well-formed: OK · texts 중복 id 대상 검증: OK
 Since v3 touches `texts_ko.xml`, a WTMM whose **masking regex is `</?::[^<>]*::>` (both opening/closing tags)** is required. (See v2 §9)
 
 ### Apply
-- **Live (in-game) folder**: `C:\Games\WTMM` / **build space**: `C:\k8\WTMM`
+- **Live (in-game) folder**: `WTMM` / **build space**: a separate `WTMM` copy
   - ⚠️ On rebuild, the exe must be updated in **both** locations to take effect in-game.
 - Launch WTMM → check `한국어오역수정 v3` → **[Apply changes]** → launch the game.
 - If v2/`v1.2.0` is installed, first **Off/Uninstall** it, then apply v3.
