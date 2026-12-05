@@ -15,7 +15,7 @@ A Korean translation patch that auto-corrects particle markers (이/가, 을/를
 
 ---
 
-> Target game: **Wartales** (Shiro Games), v1.0.48274 (P2P)
+> Target game: **Wartales** (Shiro Games), v1.0.48274
 > Targets: **`lang/export_ko.xml`** + **`lang/texts_ko.xml`** inside `res.pak`
 >   - `export_ko.xml`: replace whole sheet+id nodes — **414 nodes total** (of which **359** are particle-fix nodes)
 >   - `texts_ko.xml`: replace whole `//t[@id]` xpath nodes — **15 nodes total**

@@ -15,7 +15,7 @@
 
 ---
 
-> 대상 게임: **Wartales** (Shiro Games), v1.0.48274 (P2P)
+> 대상 게임: **Wartales** (Shiro Games), v1.0.48274
 > 수정 대상: `res.pak` 내 **`lang/export_ko.xml`** + **`lang/texts_ko.xml`**
 >   - `export_ko.xml`: 시트+id 노드 통째 교체 — **총 414개 노드** (이 중 **359개**가 조사 교정 노드)
 >   - `texts_ko.xml`: `//t[@id]` xpath 노드 통째 교체 — **총 15개 노드**
