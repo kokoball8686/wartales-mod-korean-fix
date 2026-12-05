@@ -6,12 +6,12 @@
 
 ## 설치 / 다운로드
 
-1. 이 저장소의 **Releases** 에서 최신 `한국어오역수정_v3.zip` 을 내려받는다.
-2. **WTMM**(Wartales Mod Manager)을 실행하고, 게임 폴더의 `mods` 에 zip 을 넣는다(창에 드래그 앤 드롭도 가능).
+1. 이 저장소의 **Releases** 에서 최신 `korean-fix.zip` 을 내려받는다.
+2. **WTMM**(Wartales Mod Manager)을 실행하고, WTMM 폴더의 `mods` 에 zip 을 넣는다(창에 드래그 앤 드롭도 가능).
 3. 목록에서 이 모드를 체크하고 **Deploy** 를 누른다.
 4. 되돌리려면 WTMM에서 이 모드를 Off 하거나 삭제(Uninstall)한다.
 
-> 환경: **WTMM 런처** · **Wartales v1.0.48274** · 모드 패키지 `한국어오역수정_v3.zip` (v3.1.0, id `legbreaker.ko-fix3`)
+> 환경: **WTMM 런처** · **Wartales v1.0.48274** · 모드 패키지 `korean-fix.zip` (v3.1.0, id `legbreaker.ko-fix3`)
 
 ---
 
@@ -19,7 +19,7 @@
 > 수정 대상: `res.pak` 내 **`lang/export_ko.xml`** + **`lang/texts_ko.xml`**
 >   - `export_ko.xml`: 시트+id 노드 통째 교체 — **총 414개 노드** (이 중 **359개**가 조사 교정 노드)
 >   - `texts_ko.xml`: `//t[@id]` xpath 노드 통째 교체 — **총 15개 노드**
-> 작성일: 2026-12-02 (v3.1.0 갱신 2026-12-05) / 산출물: 한국어오역수정_v3.zip (v3.1.0, id `legbreaker.ko-fix3`, author `legbreaker`, 29,744 bytes)
+> 작성일: 2026-12-02 (v3.1.0 갱신 2026-12-05) / 산출물: korean-fix.zip (v3.1.0, id `legbreaker.ko-fix3`, author `legbreaker`, 29,744 bytes)
 > 생성기: work/_make_jackob_otrans_v3.py
 > 전작 문서: 한국어오역수정_v2.md · 한국어오역수정.md
 > 관련 작업일지: 작업일지.md §13-67 (63차 세션)
@@ -304,7 +304,7 @@ TOKEN_NAME_OVERRIDE = {
 > **함정 2 — 중복 id**: 동일 노드명이 시트별로 존재. `xmlMerge` 는 지정한 `sheet` 범위에서만 찾으므로 다른 시트는 안전.
 
 생성기: work/_make_jackob_otrans_v3.py
-산출물: mods_jackob/한국어오역수정_v3.zip
+산출물: mods_jackob/korean-fix.zip
 
 ---
 
@@ -327,7 +327,7 @@ TOKEN_NAME_OVERRIDE = {
 export patch nodes: 409 (particle-fixed nodes: 359)
 particle fixes total: 413 across 104 tokens
 texts patch nodes: 15
-wrote 한국어오역수정_v3.zip 28342 bytes
+wrote korean-fix.zip 28342 bytes
 export/texts xml fragments well-formed: OK (409/15 nodes)
 patched export_ko.xml well-formed: OK
 bonus 오역 잔존: 없음 (DrinkMate 정상 1건만 유지)

@@ -6,12 +6,12 @@ A Korean translation patch that auto-corrects particle markers (이/가, 을/를
 
 ## Installation / Download
 
-1. Download the latest `한국어오역수정_v3.zip` from this repository's **Releases**.
-2. Launch **WTMM** (Wartales Mod Manager) and put the zip into the game folder's `mods` (drag and drop onto the window also works).
+1. Download the latest `korean-fix.zip` from this repository's **Releases**.
+2. Launch **WTMM** (Wartales Mod Manager) and put the zip into WTMM's `mods` folder (drag and drop onto the window also works).
 3. Check this mod in the list and press **Deploy**.
 4. To revert, turn this mod Off in WTMM or delete (Uninstall) it.
 
-> Environment: **WTMM launcher** · **Wartales v1.0.48274** · mod package `한국어오역수정_v3.zip` (v3.1.0, id `legbreaker.ko-fix3`)
+> Environment: **WTMM launcher** · **Wartales v1.0.48274** · mod package `korean-fix.zip` (v3.1.0, id `legbreaker.ko-fix3`)
 
 ---
 
@@ -19,7 +19,7 @@ A Korean translation patch that auto-corrects particle markers (이/가, 을/를
 > Targets: **`lang/export_ko.xml`** + **`lang/texts_ko.xml`** inside `res.pak`
 >   - `export_ko.xml`: replace whole sheet+id nodes — **414 nodes total** (of which **359** are particle-fix nodes)
 >   - `texts_ko.xml`: replace whole `//t[@id]` xpath nodes — **15 nodes total**
-> Written: 2026-12-02 (v3.1.0 updated 2026-12-05) / Artifact: 한국어오역수정_v3.zip (v3.1.0, id `legbreaker.ko-fix3`, author `legbreaker`, 29,744 bytes)
+> Written: 2026-12-02 (v3.1.0 updated 2026-12-05) / Artifact: korean-fix.zip (v3.1.0, id `legbreaker.ko-fix3`, author `legbreaker`, 29,744 bytes)
 > Generator: work/_make_jackob_otrans_v3.py
 > Predecessor docs: 한국어오역수정_v2.md · 한국어오역수정.md
 > Related work log: 작업일지.md §13-67 (session 63)
@@ -291,7 +291,7 @@ treated as **notation the game resolves into the correct particle at runtime** a
 > **Pitfall 2 — duplicate id**: The same node name exists per sheet. `xmlMerge` only searches within the specified `sheet` scope, so other sheets are safe.
 
 Generator: work/_make_jackob_otrans_v3.py
-Artifact: mods_jackob/한국어오역수정_v3.zip
+Artifact: mods_jackob/korean-fix.zip
 
 ---
 
@@ -314,7 +314,7 @@ The generator automatically verifies the following, and only writes the zip when
 export patch nodes: 409 (particle-fixed nodes: 359)
 particle fixes total: 413 across 104 tokens
 texts patch nodes: 15
-wrote 한국어오역수정_v3.zip 28342 bytes
+wrote korean-fix.zip 28342 bytes
 export/texts xml fragments well-formed: OK (409/15 nodes)
 patched export_ko.xml well-formed: OK
 bonus 오역 잔존: 없음 (DrinkMate 정상 1건만 유지)
