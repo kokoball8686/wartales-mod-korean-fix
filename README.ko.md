@@ -8,7 +8,7 @@
 
 1. 이 저장소의 **Releases** 에서 최신 `korean-fix.zip` 을 내려받습니다.
 2. **WTMM**(Wartales Mod Manager)을 실행하고, WTMM의 `mods` 폴더에 zip을 넣습니다(창에 드래그 앤 드롭도 가능).
-3. 목록에서 이 모드를 체크하고 **Deploy** 를 누릅니다.
+3. 목록에서 이 모드를 체크하고 **변경 적용** 을 누릅니다.
 4. 되돌리려면 WTMM에서 이 모드를 **Off** 하거나 **Uninstall** 합니다.
 
 > **환경**: WTMM 런처 · **Wartales v1.0.48274** · 모드 패키지 `korean-fix.zip` (v3.4.0, id `legbreaker.ko-fix3`, author `legbreaker`)
