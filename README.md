@@ -1,4 +1,4 @@
-# Wartales Korean Translation Fix (v3.4.0)
+# Wartales Korean Translation Fix (v3.5.0)
 
 **English** · [한국어](README.ko.md)
 
@@ -8,30 +8,30 @@ An unofficial patch that fixes **mistranslations, untranslated text, non-standar
 
 1. Download the latest `korean-fix.zip` from this repository's **Releases**.
 2. Run **WTMM** (Wartales Mod Manager) and put the zip into WTMM's `mods` folder (drag & drop also works).
-3. Tick this mod in the list and press **Deploy**.
-4. To revert, **Off** or **Uninstall** the mod in WTMM.
+3. Tick this mod in the list and press **Apply Changes**.
+4. To revert, untick the mod in WTMM and press **Apply Changes**.
 
-> **Requires**: WTMM launcher · **Wartales v1.0.48274** · package `korean-fix.zip` (v3.4.0, id `legbreaker.ko-fix3`, author `legbreaker`)
+> **Requires**: WTMM launcher · **Wartales v1.0.49836** (Knights of Fardensa) · package `korean-fix.zip` (v3.5.0, id `legbreaker.ko-fix3`, author `legbreaker`)
 
 ## What this mod is
 
 | Item | Detail |
 |---|---|
-| Game | Wartales (Shiro Games) v1.0.48274 |
+| Game | Wartales (Shiro Games) v1.0.49836 (Knights of Fardensa) |
 | Targets | `lang/export_ko.xml` and `lang/texts_ko.xml` inside `res.pak` |
-| Scale | `export_ko.xml` **880 nodes** · `texts_ko.xml` **29 nodes** |
+| Scale | `export_ko.xml` **933 nodes** · `texts_ko.xml` **29 nodes** |
 | Method | JACKOB `xmlMerge` — does not overwrite the game files, only replaces the **changed nodes** |
 | Requires | **WTMM** (latest recommended) |
-| Updated | 2026-12-10 (v3.4.0) |
+| Updated | 2026-12-11 (v3.5.0) |
 
 ## What it fixes
 
-Below is **everything that changed as of v3.4.0**. The *Before* column is the original game text, *After* is with this mod applied.
+Below is **everything that changed as of v3.5.0**. The *Before* column is the original game text, *After* is with this mod applied.
 Before/After values are the actual Korean strings.
 
 | Category | Items |
 |---|---:|
-| Automatic particle correction | 413 spots / 104 tokens |
+| Automatic particle correction | 494 spots / 135 tokens |
 | Terminology & naming | 200 |
 | Proper nouns & notation | 35 |
 | Item / skill / status names | 66 |
@@ -41,7 +41,7 @@ Before/After values are the actual Korean strings.
 | Spacing fixes | 8 |
 | Codex (lore documents) re-translation | 28 |
 
-### 1. Automatic particle correction — 413 spots / 104 tokens
+### 1. Automatic particle correction — 494 spots / 135 tokens
 
 Korean particles that follow `[token]` placeholders (이/가 · 을/를 · 은/는 · 과/와) did not agree with the final consonant of the substituted name,
 producing errors such as `받은 피해이` or `치명타을`. This mod reads the actual display name of each token and computes the correct particle,
@@ -49,21 +49,22 @@ so no token or case family is missed.
 
 | Token | Display name | Fixes |
 |---|---|---:|
-| `DamageBonusPercent` | 피해 | 118 |
+| `DamageBonusPercent` | 피해 | 122 |
 | `DamageTakenPercent` | 받은 피해 | 40 |
+| `CritHitPercent` | 치명타 | 27 |
+| `CritHitDamageBonusPercent` | 치명 피해 | 27 |
 | `DamageReducePercent` | 받은 피해 | 24 |
-| `CritHitPercent` | 치명타 | 23 |
-| `CritHitDamageBonusPercent` | 치명 피해 | 23 |
-| `Armor` | 갑옷 / 기본 갑옷 | 12 |
-| `Fervor` | 열의 | 12 |
-| `Fief_Currency_Power / _Money` | 권력 / 금화 | 8 / 8 |
+| `Armor` | 갑옷 / 기본 갑옷 | 14 |
+| `Fief_Currency_Power / _Money` | 위력 / 영지 통화 | 8 / 8 |
+| `Momentum` | 기세 | 6 |
 | `Fief_Val_Happy` | 행복도 | 6 |
-| `Loaded` | 장전 | 5 |
-| `BeastInfluence` | 야수 영향력 | 5 |
+| `Loaded` | 장전함 | 5 |
+| `Movement` | 이동 | 5 |
+| `BeastInfluence` | 영향력 아래 | 5 |
 | (외 나머지) | | |
-| **합계 104 토큰** | | **413** |
+| **합계 135 토큰** | | **494** |
 
-It also fixed **118** literal `이(가)` / `을(를)` occurrences that were hard-coded after tokens.
+It also fixed **202** literal `이(가)` / `을(를)` occurrences that were hard-coded after tokens.
 
 ### 2. Terminology & naming
 
@@ -911,13 +912,13 @@ On each build the following are verified, and nothing is emitted if any check fa
 ## Apply / Rollback
 
 ### Apply
-1. If a previous version is installed, **Off / Uninstall** it in WTMM first.
-2. Drop in the new zip, tick it, press **Deploy**, then launch the game.
+1. If a previous version is applied, untick it in WTMM and press **Apply Changes** first.
+2. Drop in the new zip, tick it, press **Apply Changes**, then launch the game.
 
-> If you update with the same file name/version, toggle **Off → On** once to re-apply.
+> If you update with the same file name/version, untick then re-tick it and press **Apply Changes** to re-apply.
 
 ### Rollback
-**Off** or **Uninstall** the mod in WTMM to restore the original (vanilla) translation.
+Untick the mod in WTMM and press **Apply Changes** to restore the original (vanilla) translation.
 
 ## Version history
 
@@ -930,7 +931,8 @@ On each build the following are verified, and nothing is emitted if any check fa
 | v3.1.0 | 2026-12-05 | Unified the '선수상' figurehead suffix + fixed the Hector quest text. |
 | v3.2.0 | 2026-12-06 | Fixed the tavern shift-report mistranslation. |
 | v3.3.0 | 2026-12-09~10 | Applied 540 items from a full mistranslation review (+ 8 spacing fixes). |
-| **v3.4.0** | 2026-12-10 | Re-translated 35 Codex entries. **Current version.** |
+| v3.4.0 | 2026-12-10 | Re-translated 35 Codex entries. |
+| **v3.5.0** | 2026-12-11 | Support for the new game version (v1.0.49836, Knights of Fardensa) — rebuilt against the new base (export 933) and re-confirmed 494 particle fixes. **Current version.** |
 
 ---
 
