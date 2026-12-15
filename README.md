@@ -1,4 +1,4 @@
-# Wartales Korean Translation Fix (v3.5.0)
+# Wartales Korean Translation Fix (v3.5.1)
 
 **English** · [한국어](README.ko.md)
 
@@ -11,22 +11,22 @@ An unofficial patch that fixes **mistranslations, untranslated text, non-standar
 3. Tick this mod in the list and press **Apply Changes**.
 4. To revert, untick the mod in WTMM and press **Apply Changes**.
 
-> **Requires**: WTMM launcher · **Wartales v1.0.49836** (Knights of Fardensa) · package `korean-fix.zip` (v3.5.0, id `legbreaker.ko-fix3`, author `legbreaker`)
+> **Requires**: WTMM launcher · **Wartales v1.0.49836** (Knights of Fardensa) · package `korean-fix.zip` (v3.5.1, id `legbreaker.ko-fix3`, author `legbreaker`)
 
 ## What this mod is
 
 | Item | Detail |
 |---|---|
 | Game | Wartales (Shiro Games) v1.0.49836 (Knights of Fardensa) |
-| Targets | `lang/export_ko.xml` and `lang/texts_ko.xml` inside `res.pak` |
-| Scale | `export_ko.xml` **933 nodes** · `texts_ko.xml` **29 nodes** |
-| Method | JACKOB `xmlMerge` — does not overwrite the game files, only replaces the **changed nodes** |
+| Targets | `lang/export_ko.xml`, `lang/texts_ko.xml` and `data.cdb` inside `res.pak` |
+| Scale | `export_ko.xml` **967 nodes** · `texts_ko.xml` **32 nodes** · `data.cdb` **10 skills** |
+| Method | JACKOB `xmlMerge` (export/texts) + `cdbPatch` (data.cdb) — does not overwrite the game files, only replaces the **changed nodes** |
 | Requires | **WTMM** (latest recommended) |
-| Updated | 2026-12-11 (v3.5.0) |
+| Updated | 2026-12-15 (v3.5.1) |
 
 ## What it fixes
 
-Below is **everything that changed as of v3.5.0**. The *Before* column is the original game text, *After* is with this mod applied.
+Below is **everything that changed as of v3.5.1**. The *Before* column is the original game text, *After* is with this mod applied.
 Before/After values are the actual Korean strings.
 
 | Category | Items |
@@ -892,6 +892,94 @@ The Codex entries narrated by the chronicler 'Erius' were re-translated against 
 | 27 | `item/CitizenCodex2 (name)` | 시민의 고문서 - 제 II 장 | 시민의 고문서 - 제II장 |
 | 28 | `item/CitizenCodex3 (name)` | 시민의 고문서 - 제 III 장 | 시민의 고문서 - 제III장 |
 
+### 10. Additional fixes in v3.5.1
+
+Sections 1–9 above are as of v3.5.0. v3.5.1 was rolled out in six batches, bringing `export_ko.xml` from **933 to 967 nodes**, `texts_ko.xml` from **29 to 32 nodes**, and adding **10 skills** in `data.cdb`.
+
+#### 10-1. Werewolf rest warning — texts, 3 items
+
+The rest warning for a lycanthropy unit said the `[Werewolf]` trait would be **"removed"** — a meaning inversion. The source `unlock` means **acquired/activated**.
+
+| Location | Before | After |
+|---|---|---|
+| `ui/rest/confirm_werewolf` | `[Werewolf] 특성이 해제됩니다` | `[Werewolf] 특성을 획득하게 됩니다` |
+| `ui/rest/confirm_werewolf_woman` | `[Werewolf] 특성이 해제됩니다` | `[Werewolf] 특성을 획득하게 됩니다` |
+| `ui/rest/confirm_werewolves` | `[Werewolf] 특성이 해제됩니다` | `[Werewolf] 특성을 획득하게 됩니다` |
+
+#### 10-2. Burning mastery description — export, 1 item
+
+A double mistranslation: `taste` rendered as "sensation" and `seared` (passive) as "searing" (active). Nine source languages converge on "developing a strong taste for seared flesh".
+
+| Location | Before | After |
+|---|---|---|
+| `item/BurningMastery/desc` | 부대가 살덩이를 그슬리는 감각을 키우고 있습니다. | 부대가 그을린 살점 맛을 들여가고 있습니다. |
+
+#### 10-3. 30 new mistranslations — export
+
+Confirmed against the French (FR) and English (EN) source texts.
+
+| Location | Before | After |
+|---|---|---|
+| `icon/TavernCommandAction/text` | 주문 | 주문하기 |
+| `icon/Expulse/text` | 차기 | 쫓아내기 |
+| `element/A2HutWitchCat1/dialog/ActionName/text` | 반려동물 | 쓰다듬기 |
+| `element/T9Cemetery/dialog/ActionName/text` | 반려동물 | 쓰다듬기 |
+| `element/E2R6TowerSmilodon/dialog/ActionName/text` | 어루만지기 | 쓰다듬기 |
+| `element/E2R6TowerSmilodon/dialog/Start/choices/line0/props.customTxt` | 어루만질까요? | 쓰다듬을까요? |
+| `icon/DigAction/text` | 파기 | 땅 파기 |
+| `element/A1Treasure/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/A2Treasure/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/B1Treasure/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/E1Treasure/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/E2Treasure/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/E3Treasure/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/E3TreasureInquisition/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/G2AmbassyCaveEntrance/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/H1Treasure/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/IR2Treasure/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `itemType/Rig/name` | 항해 | 돛 |
+| `itemType/SquareSail/name` | 항해 | 돛 |
+| `itemType/TriangularSail/name` | 항해 (trailing space) | 돛 (trailing space kept) |
+| `itemType/LugSail/name` | 항해 | 돛 |
+| `unitClass/Pit321/name` | 울타리 | 장물아비 |
+| `trait/Pet/name` | 어루만지기 | 반려동물 |
+| `element/ConfessionOnBoard/dialog/Choices/choices/line0/props.customTxt` | 어루만지기 | 쓰다듬기 |
+| `element/ConfessionOnBoard/dialog/Choices/choices/line0/props.tipText` | [XX]동물을 어루만집니다. | [XX]동물을 쓰다듬습니다. |
+| `confessions/ConfessionOnBoard/data/line1/choices/line0/tipText` | 어루만지기 | 쓰다듬기 |
+| `confessions/ConfessionOnBoard/data/line1/choices/line0/texts/line0/text` | [XX]동물을 어루만집니다. | [XX]동물을 쓰다듬습니다. |
+| `confessions/ConfessionLycanRecruit/data/line4/choices/line0/tipText` | 어루만지기 | 쓰다듬기 |
+| `itemType/Command/name` | 주문 | 지휘 |
+| `unitClass/Sailor/name` | 기회주의자 | 돛 조정수 |
+
+#### 10-4. "Enhanced Visibility" insignia description — export, 1 item
+
+Confirmed against the in-game script (`LightHelmetGuard`). The original inverted active/passive and overstated "every time" (it only triggers when an enemy engages this unit, and once while the engagement holds).
+
+| Location | Before | After |
+|---|---|---|
+| `skill/LightHelmetGuard/desc` | 유닛이 적과 교전할 때마다, 기회 공격을 실행합니다. | 적이 이 유닛에게 교전을 걸면 그 적에게 기회 공격을 가합니다. 자신이 교전을 걸 때는 발동하지 않으며, 교전이 유지되는 동안에는 1회만 발동합니다. |
+
+#### 10-5. Status name normalization + status tooltips — export 5 · data.cdb 10
+
+① The status `Galvanization` ("고무됨", participle) was normalized to the noun form used by other statuses, and the unregistered `Motivation` was added. Renaming a display name cascades into the particle (final consonant) of sentences that reference the token (5 nodes total).
+② 10 skills whose description mentions a status but whose bottom tooltip box never appeared now have `props.tooltipStatus` in `data.cdb`. This field exists only in `data.cdb`, not in the language files, hence the `cdbPatch`.
+
+| Location | Before | After |
+|---|---|---|
+| `status/Galvanization/name` | 고무됨 | 고무 |
+| `status/Motivation/name` | 동기 부여됨 | 동기 부여 |
+| (4 particle-cascade rows) | …고무됨이 / 을 / 은… | …고무가 / 를 / 는… |
+
+Added to the `data.cdb` `skill` sheet `props.tooltipStatus`: `HeavyHelmetSkelmar`→`Destabilization` · `SwiftJustice`→`Destabilization` · `ArenaMecanism`→`Aim` · `BrutalEngagement`→`Fragility` · `OilMomentumStrike`→`Fury` · `CU7Sword2H`→`GuardBonusStatus` · `HungryBite`→`BloodCharge` · `FoodBonus_OppStack`→`Preparation` · `MediumHelmetLegendaryGeneral`→`Ready` · `LightHelmetSkelmar`→`Galvanization`
+
+#### 10-6. "Charcoal-black Scarf" Tules particle — export, 1 item
+
+In the game's lore, Tules is not a place but a **deity/spirit** family (little gods · Tule Queen), so the dative "에게서" (from a person) is correct, not the locative "에서". Seven localizations agree.
+
+| Location | Before | After |
+|---|---|---|
+| `item/BeltAccPit4/desc` | …막실루스가 툴레**에서** 훔쳐… | …막실루스가 툴레**에게서** 훔쳐… |
+
 ## How it is built & verified
 
 The mod is not hand-edited XML; patches are **generated automatically from a single rule table** that collects every change.
@@ -907,6 +995,7 @@ On each build the following are verified, and nothing is emitted if any check fa
 
 - Does not overwrite the game files; only the **changed nodes** are replaced (the launcher merges into the XML read from `res.pak`).
 - `export_ko.xml` is addressed by sheet+id, `texts_ko.xml` by xpath.
+- `data.cdb` only augments the `skill` sheet's `props.tooltipStatus` array (`cdbPatch`).
 - Because this mod edits `texts_ko.xml`, it needs a recent **WTMM** that handles the game's custom markup (`<::color0::>` etc.).
 
 ## Apply / Rollback
@@ -932,7 +1021,8 @@ Untick the mod in WTMM and press **Apply Changes** to restore the original (vani
 | v3.2.0 | 2026-12-06 | Fixed the tavern shift-report mistranslation. |
 | v3.3.0 | 2026-12-09~10 | Applied 540 items from a full mistranslation review (+ 8 spacing fixes). |
 | v3.4.0 | 2026-12-10 | Re-translated 35 Codex entries. |
-| **v3.5.0** | 2026-12-11 | Support for the new game version (v1.0.49836, Knights of Fardensa) — rebuilt against the new base (export 933) and re-confirmed 494 particle fixes. **Current version.** |
+| v3.5.0 | 2026-12-11 | Support for the new game version (v1.0.49836, Knights of Fardensa) — rebuilt against the new base (export 933) and re-confirmed 494 particle fixes. |
+| **v3.5.1** | 2026-12-15 | Werewolf rest-warning mistranslation, Burning mastery description, 30 new mistranslations, insignia description, 10 skill tooltip statuses (data.cdb), and Tules dative fix (export 967 / texts 32 / data.cdb 10). **Current version.** |
 
 ---
 

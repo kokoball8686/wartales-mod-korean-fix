@@ -1,4 +1,4 @@
-# 워테일즈 한국어 번역 수정 (v3.5.0)
+# 워테일즈 한국어 번역 수정 (v3.5.1)
 
 [English](README.md) · **한국어**
 
@@ -11,22 +11,22 @@
 3. 목록에서 이 모드를 체크하고 **변경 적용** 을 누릅니다.
 4. 되돌리려면 WTMM에서 이 모드를 체크 해제한 뒤 **변경 적용** 을 누릅니다.
 
-> **환경**: WTMM 런처 · **Wartales v1.0.49836** (Knights of Fardensa) · 모드 패키지 `korean-fix.zip` (v3.5.0, id `legbreaker.ko-fix3`, author `legbreaker`)
+> **환경**: WTMM 런처 · **Wartales v1.0.49836** (Knights of Fardensa) · 모드 패키지 `korean-fix.zip` (v3.5.1, id `legbreaker.ko-fix3`, author `legbreaker`)
 
 ## 이 모드는 무엇인가
 
 | 항목 | 내용 |
 |---|---|
 | 대상 게임 | Wartales (Shiro Games) v1.0.49836 (Knights of Fardensa) |
-| 수정 대상 | `res.pak` 내 `lang/export_ko.xml` · `lang/texts_ko.xml` |
-| 수정 규모 | `export_ko.xml` **933개 노드** · `texts_ko.xml` **29개 노드** |
-| 패치 방식 | JACKOB `xmlMerge` — 게임 파일을 통째로 덮지 않고 **바뀐 노드만** 교체 |
+| 수정 대상 | `res.pak` 내 `lang/export_ko.xml` · `lang/texts_ko.xml` · `data.cdb` |
+| 수정 규모 | `export_ko.xml` **967개 노드** · `texts_ko.xml` **32개 노드** · `data.cdb` **10개 스킬** |
+| 패치 방식 | JACKOB `xmlMerge`(export/texts) + `cdbPatch`(data.cdb) — 게임 파일을 통째로 덮지 않고 **바뀐 노드만** 교체 |
 | 전제 | **WTMM** 필요 (최신 버전 권장) |
-| 최종 갱신 | 2026-12-11 (v3.5.0) |
+| 최종 갱신 | 2026-12-15 (v3.5.1) |
 
 ## 무엇을 고치나
 
-아래는 **v3.5.0 기준으로 실제 바뀐 곳 전부**입니다. 표의 *변경 전*이 원래 게임 표기, *변경 후*가 이 모드 적용 후입니다.
+아래는 **v3.5.1 기준으로 실제 바뀐 곳 전부**입니다. 표의 *변경 전*이 원래 게임 표기, *변경 후*가 이 모드 적용 후입니다.
 
 | 분류 | 항목 수 |
 |---|---:|
@@ -891,6 +891,94 @@ Cathedral(대성당)을 '공회당'으로 오역한 것을 교정했습니다.
 | 27 | `item/CitizenCodex2 (name)` | 시민의 고문서 - 제 II 장 | 시민의 고문서 - 제II장 |
 | 28 | `item/CitizenCodex3 (name)` | 시민의 고문서 - 제 III 장 | 시민의 고문서 - 제III장 |
 
+### 10. v3.5.1 추가 교정
+
+위 1~9는 v3.5.0 기준입니다. v3.5.1은 여섯 배치로 나눠 반영했고, 그 결과 `export_ko.xml` **933→967개 노드**, `texts_ko.xml` **29→32개 노드**, `data.cdb` **10개 스킬**이 추가되었습니다.
+
+#### 10-1. 늑대인간 휴식 경고 — texts 3건
+
+늑대인간증 유닛의 휴식 경고가 `[Werewolf]` 특성을 **"해제"**(제거)한다고 뒤집어 표기한 **의미 반전**입니다. 원문 `unlock`은 **획득/활성화**입니다.
+
+| 위치 | 변경 전 | 변경 후 |
+|---|---|---|
+| `ui/rest/confirm_werewolf` | `[Werewolf] 특성이 해제됩니다` | `[Werewolf] 특성을 획득하게 됩니다` |
+| `ui/rest/confirm_werewolf_woman` | `[Werewolf] 특성이 해제됩니다` | `[Werewolf] 특성을 획득하게 됩니다` |
+| `ui/rest/confirm_werewolves` | `[Werewolf] 특성이 해제됩니다` | `[Werewolf] 특성을 획득하게 됩니다` |
+
+#### 10-2. 화상 전문화 설명 — export 1건
+
+`taste`(입맛)를 "감각"으로, `seared`(그을린)를 "그슬리는"(능동)으로 뒤집은 **이중 오역**입니다. 9개 언어 원문이 "그을린 살에 대한 강한 입맛"으로 수렴합니다.
+
+| 위치 | 변경 전 | 변경 후 |
+|---|---|---|
+| `item/BurningMastery/desc` | 부대가 살덩이를 그슬리는 감각을 키우고 있습니다. | 부대가 그을린 살점 맛을 들여가고 있습니다. |
+
+#### 10-3. 신규 오역 30행 — export
+
+불어(FR)·영어(EN) 원문과 대조해 확정한 오역입니다.
+
+| 위치 | 변경 전 | 변경 후 |
+|---|---|---|
+| `icon/TavernCommandAction/text` | 주문 | 주문하기 |
+| `icon/Expulse/text` | 차기 | 쫓아내기 |
+| `element/A2HutWitchCat1/dialog/ActionName/text` | 반려동물 | 쓰다듬기 |
+| `element/T9Cemetery/dialog/ActionName/text` | 반려동물 | 쓰다듬기 |
+| `element/E2R6TowerSmilodon/dialog/ActionName/text` | 어루만지기 | 쓰다듬기 |
+| `element/E2R6TowerSmilodon/dialog/Start/choices/line0/props.customTxt` | 어루만질까요? | 쓰다듬을까요? |
+| `icon/DigAction/text` | 파기 | 땅 파기 |
+| `element/A1Treasure/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/A2Treasure/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/B1Treasure/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/E1Treasure/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/E2Treasure/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/E3Treasure/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/E3TreasureInquisition/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/G2AmbassyCaveEntrance/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/H1Treasure/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `element/IR2Treasure/dialog/ActionName/text` | 파기 | 땅 파기 |
+| `itemType/Rig/name` | 항해 | 돛 |
+| `itemType/SquareSail/name` | 항해 | 돛 |
+| `itemType/TriangularSail/name` | 항해 (끝 공백) | 돛 (끝 공백 유지) |
+| `itemType/LugSail/name` | 항해 | 돛 |
+| `unitClass/Pit321/name` | 울타리 | 장물아비 |
+| `trait/Pet/name` | 어루만지기 | 반려동물 |
+| `element/ConfessionOnBoard/dialog/Choices/choices/line0/props.customTxt` | 어루만지기 | 쓰다듬기 |
+| `element/ConfessionOnBoard/dialog/Choices/choices/line0/props.tipText` | [XX]동물을 어루만집니다. | [XX]동물을 쓰다듬습니다. |
+| `confessions/ConfessionOnBoard/data/line1/choices/line0/tipText` | 어루만지기 | 쓰다듬기 |
+| `confessions/ConfessionOnBoard/data/line1/choices/line0/texts/line0/text` | [XX]동물을 어루만집니다. | [XX]동물을 쓰다듬습니다. |
+| `confessions/ConfessionLycanRecruit/data/line4/choices/line0/tipText` | 어루만지기 | 쓰다듬기 |
+| `itemType/Command/name` | 주문 | 지휘 |
+| `unitClass/Sailor/name` | 기회주의자 | 돛 조정수 |
+
+#### 10-4. 향상된 가시성 인장 설명 — export 1건
+
+인게임 스크립트(`LightHelmetGuard`)와 대조해 확정했습니다. 기존 문구는 ① 능동/수동을 뒤집고 ② "매번"으로 과장한 이중 오역입니다(자신이 교전을 걸면 발동하지 않고, 교전이 유지되는 동안 1회만 발동).
+
+| 위치 | 변경 전 | 변경 후 |
+|---|---|---|
+| `skill/LightHelmetGuard/desc` | 유닛이 적과 교전할 때마다, 기회 공격을 실행합니다. | 적이 이 유닛에게 교전을 걸면 그 적에게 기회 공격을 가합니다. 자신이 교전을 걸 때는 발동하지 않으며, 교전이 유지되는 동안에는 1회만 발동합니다. |
+
+#### 10-5. 상태 이름 정상화 + 상태 툴팁 보강 — export 5 · data.cdb 10
+
+① 상태 `Galvanization`(분사형 「고무됨」)을 다른 상태와 같은 명사형으로 정상화하고, 미등록이던 `Motivation`을 등록했습니다. 표시명이 바뀌면 그 토큰을 참조하는 문장의 조사(받침)가 파급됩니다(합 5개 노드).
+② 설명문이 상태를 언급하는데도 하단 툴팁 박스가 뜨지 않던 **10개 스킬**에 `data.cdb`의 `tooltipStatus`를 보강했습니다. 이 필드는 게임 언어 파일(export/texts)에는 없고 `data.cdb`에만 있어서 `cdbPatch`가 필요합니다.
+
+| 위치 | 변경 전 | 변경 후 |
+|---|---|---|
+| `status/Galvanization/name` | 고무됨 | 고무 |
+| `status/Motivation/name` | 동기 부여됨 | 동기 부여 |
+| (조사 파급 4행) | …고무됨이 / 을 / 은… | …고무가 / 를 / 는… |
+
+`data.cdb` `skill` 시트에 `props.tooltipStatus` 추가: `HeavyHelmetSkelmar`→`Destabilization` · `SwiftJustice`→`Destabilization` · `ArenaMecanism`→`Aim` · `BrutalEngagement`→`Fragility` · `OilMomentumStrike`→`Fury` · `CU7Sword2H`→`GuardBonusStatus` · `HungryBite`→`BloodCharge` · `FoodBonus_OppStack`→`Preparation` · `MediumHelmetLegendaryGeneral`→`Ready` · `LightHelmetSkelmar`→`Galvanization`
+
+#### 10-6. 「숯검정 스카프」 툴레 조사 — export 1건
+
+툴레는 게임 로어상 장소가 아니라 **신·정령 계열**(little gods · Tule Queen)이라, 출처(장소) 「에서」가 아니라 여격 「에게서」가 맞습니다. 7개국 번역도 일치합니다.
+
+| 위치 | 변경 전 | 변경 후 |
+|---|---|---|
+| `item/BeltAccPit4/desc` | …막실루스가 툴레**에서** 훔쳐… | …막실루스가 툴레**에게서** 훔쳐… |
+
 ## 제작·검증 방식
 
 이 모드는 XML을 손으로 고친 것이 아니라, **변경 규칙을 한 곳에 모은 규칙표**에서 **자동으로 패치를 생성**하는 방식으로 제작했습니다.
@@ -906,6 +994,7 @@ Cathedral(대성당)을 '공회당'으로 오역한 것을 교정했습니다.
 
 - 게임 파일을 덮어쓰지 않고 **바뀐 노드만** 교체합니다(런처가 원본 `res.pak`에서 읽은 XML에 병합).
 - `export_ko.xml` 은 시트+id, `texts_ko.xml` 은 xpath 로 노드를 지정합니다.
+- `data.cdb` 는 `skill` 시트의 `props.tooltipStatus` 배열만 보강합니다(`cdbPatch`).
 - 이 모드는 `texts_ko.xml` 을 수정하므로, 게임 전용 마크업(`<::color0::>` 등)을 올바르게 처리하는 **최신 WTMM** 이 필요합니다.
 
 ## 적용 / 롤백
@@ -931,7 +1020,8 @@ WTMM에서 모드를 체크 해제한 뒤 **변경 적용** 하면 원래(vanill
 | v3.2.0 | 2026-12-06 | 선술집 교대근무 보고서 오역 수정. |
 | v3.3.0 | 2026-12-09~10 | 전수 오역 검토 결과 540건 반영 (+ 띄어쓰기 8건). |
 | v3.4.0 | 2026-12-10 | 고문서(Codex) 시리즈 35건 재번역. |
-| **v3.5.0** | 2026-12-11 | 신버전(v1.0.49836, Knights of Fardensa) 대응 — 신버전 기준 재산출(export 933) 및 조사 494곳 재확정. **현재 버전.** |
+| v3.5.0 | 2026-12-11 | 신버전(v1.0.49836, Knights of Fardensa) 대응 — 신버전 기준 재산출(export 933) 및 조사 494곳 재확정. |
+| **v3.5.1** | 2026-12-15 | 늑대인간 휴식 경고 오역, 화상 전문화 설명, 신규 오역 30행, 인장 설명, 상태 툴팁 10개 스킬(data.cdb), 툴레 조사 교정 (export 967 / texts 32 / data.cdb 10). **현재 버전.** |
 
 ---
 
