@@ -19,10 +19,10 @@ An unofficial patch that fixes **mistranslations, untranslated text, non-standar
 |---|---|
 | Game | Wartales (Shiro Games) v1.0.49836 (Knights of Fardensa) |
 | Targets | `lang/export_ko.xml`, `lang/texts_ko.xml` and `data.cdb` inside `res.pak` |
-| Scale | `export_ko.xml` **967 nodes** · `texts_ko.xml` **32 nodes** · `data.cdb` **10 skills** |
+| Scale | `export_ko.xml` **970 nodes** · `texts_ko.xml` **32 nodes** · `data.cdb` **10 skills** |
 | Method | JACKOB `xmlMerge` (export/texts) + `cdbPatch` (data.cdb) — does not overwrite the game files, only replaces the **changed nodes** |
 | Requires | **WTMM** (latest recommended) |
-| Updated | 2026-12-15 (v3.5.1) |
+| Updated | 2026-12-16 (v3.5.1) |
 
 ## What it fixes
 
@@ -484,7 +484,7 @@ Item, skill and status names shown in-game were corrected or smoothed out.
 | 29 | `item/PolearmLegendaryChampion23/name` | 예언가 | 군주 |
 | 30 | `item/MeadPike/name` | 벌꿀 술 | 벌꿀술 |
 | 31 | `skill/Pit04Battle01Skill02/name` | 마지막 활동 | 최후의 발악 |
-| 32 | `groupType/Scholars/name` | 장학생 | 학자 |
+| 32 | `groupType/Scholars/name` | 장학생 | 대학생 |
 | 33 | `item/MintTisane/name` | 삼 차 | 삼차 |
 | 34 | `trait/TavernWolf/name` | 감시인 | 감시견 |
 | 35 | `element/E1TrackerCampTracker3/npc.name` | 사냥꾼 마우드 | 여자 사냥꾼 마우드 |
@@ -894,7 +894,7 @@ The Codex entries narrated by the chronicler 'Erius' were re-translated against 
 
 ### 10. Additional fixes in v3.5.1
 
-Sections 1–9 above are as of v3.5.0. v3.5.1 was rolled out in six batches, bringing `export_ko.xml` from **933 to 967 nodes**, `texts_ko.xml` from **29 to 32 nodes**, and adding **10 skills** in `data.cdb`.
+Sections 1–9 above are as of v3.5.0. v3.5.1 was rolled out in seven batches, bringing `export_ko.xml` from **933 to 970 nodes**, `texts_ko.xml` from **29 to 32 nodes**, and adding **10 skills** in `data.cdb`.
 
 #### 10-1. Werewolf rest warning — texts, 3 items
 
@@ -980,6 +980,21 @@ In the game's lore, Tules is not a place but a **deity/spirit** family (little g
 |---|---|---|
 | `item/BeltAccPit4/desc` | …막실루스가 툴레**에서** 훔쳐… | …막실루스가 툴레**에게서** 훔쳐… |
 
+#### 10-7. "장학생" → "대학생" naming fix — export, 6 items
+
+The tavern regulars group `groupType/Scholars` was labeled "장학생" (scholarship student), which does not match its actual meaning (students / university students). The display name is corrected to **대학생 (university student)**, and the 5 tavern lines that referred to the group were unified accordingly. Only the one case where "대" would double up ("대학교 장학생") was rendered as **"대학교 학생"**.
+
+| Location | Before | After |
+|---|---|---|
+| `groupType/Scholars/name` | 장학생 | 대학생 |
+| `element/Tavern_Choice_10/dialog/Start/choices/line0/props.tipText` | 대학교 장학생들이 … | 대학교 학생들이 … |
+| `element/Tavern_Choice_10/dialog/Start/choices/line0/gains.customDesc/line0/text` | …장학생을 받지 않습니다. | …대학생을 받지 않습니다. |
+| `element/Tavern_Choice_10/dialog/Start/choices/line1/gains.customDesc/line0/text` | …장학생들이 … | …대학생들이 … |
+| `element/Tavern_Choice_48/dialog/Next1/choices/line0/props.tipText` | …장학생들의 선물을 받습니다. | …대학생들의 선물을 받습니다. |
+| `element/Tavern_Event_3/dialog/TavernEvent/text` | 장학생이 메뉴에 적힌 오타를 고쳐주었습니다. | 대학생들이 메뉴에 적힌 오타를 고쳐주었습니다. |
+
+> The group name was briefly changed to "학자" in v3.5.0, but that collides with the in-game **profession "학자"** (`Scholar`), so "대학생" is the final choice. The profession "학자" is left untouched.
+
 ## How it is built & verified
 
 The mod is not hand-edited XML; patches are **generated automatically from a single rule table** that collects every change.
@@ -1022,7 +1037,7 @@ Untick the mod in WTMM and press **Apply Changes** to restore the original (vani
 | v3.3.0 | 2026-12-09~10 | Applied 540 items from a full mistranslation review (+ 8 spacing fixes). |
 | v3.4.0 | 2026-12-10 | Re-translated 35 Codex entries. |
 | v3.5.0 | 2026-12-11 | Support for the new game version (v1.0.49836, Knights of Fardensa) — rebuilt against the new base (export 933) and re-confirmed 494 particle fixes. |
-| **v3.5.1** | 2026-12-15 | Werewolf rest-warning mistranslation, Burning mastery description, 30 new mistranslations, insignia description, 10 skill tooltip statuses (data.cdb), and Tules dative fix (export 967 / texts 32 / data.cdb 10). **Current version.** |
+| **v3.5.1** | 2026-12-16 | Werewolf rest-warning mistranslation, Burning mastery description, 30 new mistranslations, insignia description, 10 skill tooltip statuses (data.cdb), Tules dative fix, and "장학생" → "대학생" naming fix (export 970 / texts 32 / data.cdb 10). **Current version.** |
 
 ---
 

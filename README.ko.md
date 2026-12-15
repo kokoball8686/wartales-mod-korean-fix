@@ -19,10 +19,10 @@
 |---|---|
 | 대상 게임 | Wartales (Shiro Games) v1.0.49836 (Knights of Fardensa) |
 | 수정 대상 | `res.pak` 내 `lang/export_ko.xml` · `lang/texts_ko.xml` · `data.cdb` |
-| 수정 규모 | `export_ko.xml` **967개 노드** · `texts_ko.xml` **32개 노드** · `data.cdb` **10개 스킬** |
+| 수정 규모 | `export_ko.xml` **970개 노드** · `texts_ko.xml` **32개 노드** · `data.cdb` **10개 스킬** |
 | 패치 방식 | JACKOB `xmlMerge`(export/texts) + `cdbPatch`(data.cdb) — 게임 파일을 통째로 덮지 않고 **바뀐 노드만** 교체 |
 | 전제 | **WTMM** 필요 (최신 버전 권장) |
-| 최종 갱신 | 2026-12-15 (v3.5.1) |
+| 최종 갱신 | 2026-12-16 (v3.5.1) |
 
 ## 무엇을 고치나
 
@@ -483,7 +483,7 @@ Cathedral(대성당)을 '공회당'으로 오역한 것을 교정했습니다.
 | 29 | `item/PolearmLegendaryChampion23/name` | 예언가 | 군주 |
 | 30 | `item/MeadPike/name` | 벌꿀 술 | 벌꿀술 |
 | 31 | `skill/Pit04Battle01Skill02/name` | 마지막 활동 | 최후의 발악 |
-| 32 | `groupType/Scholars/name` | 장학생 | 학자 |
+| 32 | `groupType/Scholars/name` | 장학생 | 대학생 |
 | 33 | `item/MintTisane/name` | 삼 차 | 삼차 |
 | 34 | `trait/TavernWolf/name` | 감시인 | 감시견 |
 | 35 | `element/E1TrackerCampTracker3/npc.name` | 사냥꾼 마우드 | 여자 사냥꾼 마우드 |
@@ -893,7 +893,7 @@ Cathedral(대성당)을 '공회당'으로 오역한 것을 교정했습니다.
 
 ### 10. v3.5.1 추가 교정
 
-위 1~9는 v3.5.0 기준입니다. v3.5.1은 여섯 배치로 나눠 반영했고, 그 결과 `export_ko.xml` **933→967개 노드**, `texts_ko.xml` **29→32개 노드**, `data.cdb` **10개 스킬**이 추가되었습니다.
+위 1~9는 v3.5.0 기준입니다. v3.5.1은 일곱 배치로 나눠 반영했고, 그 결과 `export_ko.xml` **933→970개 노드**, `texts_ko.xml` **29→32개 노드**, `data.cdb` **10개 스킬**이 추가되었습니다.
 
 #### 10-1. 늑대인간 휴식 경고 — texts 3건
 
@@ -979,6 +979,21 @@ Cathedral(대성당)을 '공회당'으로 오역한 것을 교정했습니다.
 |---|---|---|
 | `item/BeltAccPit4/desc` | …막실루스가 툴레**에서** 훔쳐… | …막실루스가 툴레**에게서** 훔쳐… |
 
+#### 10-7. 「장학생」→「대학생」 표기 교정 — export 6건
+
+선술집 단골 집단 `groupType/Scholars`의 표시명이 「장학생」으로, 실제 의미(학생·대학생 집단)와 어긋나 있었습니다. 표시명을 **대학생**으로 바로잡고, 이 집단을 가리키던 선술집 대사 5곳도 함께 통일했습니다. 「대학교 장학생」처럼 「대」가 겹치는 한 곳만 **「대학교 학생」**으로 처리했습니다.
+
+| 위치 | 변경 전 | 변경 후 |
+|---|---|---|
+| `groupType/Scholars/name` | 장학생 | 대학생 |
+| `element/Tavern_Choice_10/dialog/Start/choices/line0/props.tipText` | 대학교 장학생들이 … | 대학교 학생들이 … |
+| `element/Tavern_Choice_10/dialog/Start/choices/line0/gains.customDesc/line0/text` | …장학생을 받지 않습니다. | …대학생을 받지 않습니다. |
+| `element/Tavern_Choice_10/dialog/Start/choices/line1/gains.customDesc/line0/text` | …장학생들이 … | …대학생들이 … |
+| `element/Tavern_Choice_48/dialog/Next1/choices/line0/props.tipText` | …장학생들의 선물을 받습니다. | …대학생들의 선물을 받습니다. |
+| `element/Tavern_Event_3/dialog/TavernEvent/text` | 장학생이 메뉴에 적힌 오타를 고쳐주었습니다. | 대학생들이 메뉴에 적힌 오타를 고쳐주었습니다. |
+
+> 집단명은 v3.5.0에서 잠시 「학자」로 바뀌었으나, 게임 내 **직업 「학자」**(`Scholar`)와 헷갈려 「대학생」으로 확정했습니다. 직업 「학자」는 그대로 둡니다.
+
 ## 제작·검증 방식
 
 이 모드는 XML을 손으로 고친 것이 아니라, **변경 규칙을 한 곳에 모은 규칙표**에서 **자동으로 패치를 생성**하는 방식으로 제작했습니다.
@@ -1021,7 +1036,7 @@ WTMM에서 모드를 체크 해제한 뒤 **변경 적용** 하면 원래(vanill
 | v3.3.0 | 2026-12-09~10 | 전수 오역 검토 결과 540건 반영 (+ 띄어쓰기 8건). |
 | v3.4.0 | 2026-12-10 | 고문서(Codex) 시리즈 35건 재번역. |
 | v3.5.0 | 2026-12-11 | 신버전(v1.0.49836, Knights of Fardensa) 대응 — 신버전 기준 재산출(export 933) 및 조사 494곳 재확정. |
-| **v3.5.1** | 2026-12-15 | 늑대인간 휴식 경고 오역, 화상 전문화 설명, 신규 오역 30행, 인장 설명, 상태 툴팁 10개 스킬(data.cdb), 툴레 조사 교정 (export 967 / texts 32 / data.cdb 10). **현재 버전.** |
+| **v3.5.1** | 2026-12-16 | 늑대인간 휴식 경고 오역, 화상 전문화 설명, 신규 오역 30행, 인장 설명, 상태 툴팁 10개 스킬(data.cdb), 툴레 조사 교정, 「장학생」→「대학생」 표기 교정 (export 970 / texts 32 / data.cdb 10). **현재 버전.** |
 
 ---
 
