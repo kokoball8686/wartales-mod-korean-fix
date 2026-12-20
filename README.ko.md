@@ -1,4 +1,4 @@
-# 워테일즈 한국어 번역 수정 (v3.5.1)
+# 워테일즈 한국어 번역 수정 (v3.6.0)
 
 [English](README.md) · **한국어**
 
@@ -11,22 +11,24 @@
 3. 목록에서 이 모드를 체크하고 **변경 적용** 을 누릅니다.
 4. 되돌리려면 WTMM에서 이 모드를 체크 해제한 뒤 **변경 적용** 을 누릅니다.
 
-> **환경**: WTMM 런처 · **Wartales v1.0.49836** (Knights of Fardensa) · 모드 패키지 `korean-fix.zip` (v3.5.1, id `legbreaker.ko-fix3`, author `legbreaker`)
+> **환경**: WTMM 런처 · **Wartales v1.0.49997** (Knights of Fardensa) · 모드 패키지 `korean-fix.zip` (v3.6.0, id `legbreaker.ko-fix3`, author `legbreaker`)
 
 ## 이 모드는 무엇인가
 
 | 항목 | 내용 |
 |---|---|
-| 대상 게임 | Wartales (Shiro Games) v1.0.49836 (Knights of Fardensa) |
+| 대상 게임 | Wartales (Shiro Games) v1.0.49997 (Knights of Fardensa) |
 | 수정 대상 | `res.pak` 내 `lang/export_ko.xml` · `lang/texts_ko.xml` · `data.cdb` |
-| 수정 규모 | `export_ko.xml` **970개 노드** · `texts_ko.xml` **32개 노드** · `data.cdb` **10개 스킬** |
+| 수정 규모 | `export_ko.xml` **1024개 노드** · `texts_ko.xml` **34개 노드** · `data.cdb` **10개 스킬** |
 | 패치 방식 | JACKOB `xmlMerge`(export/texts) + `cdbPatch`(data.cdb) — 게임 파일을 통째로 덮지 않고 **바뀐 노드만** 교체 |
 | 전제 | **WTMM** 필요 (최신 버전 권장) |
-| 최종 갱신 | 2026-12-16 (v3.5.1) |
+| 최종 갱신 | 2026-12-20 (v3.6.0) |
 
 ## 무엇을 고치나
 
-아래는 **v3.5.1 기준으로 실제 바뀐 곳 전부**입니다. 표의 *변경 전*이 원래 게임 표기, *변경 후*가 이 모드 적용 후입니다.
+아래는 **v3.6.0 기준으로 실제 바뀐 곳 전부**입니다. 표의 *변경 전*이 원래 게임 표기, *변경 후*가 이 모드 적용 후입니다.
+
+> 참고: *변경 전* 열은 게임 원문 그대로입니다. 원문에 `[토큰]` 뒤 조사가 `을(를)`·`이(가)`처럼 괄호형으로 박혀 있어도, 이 모드의 도구가 토큰 **표시명의 받침**을 계산해 알맞은 조사 하나로 자동 확정하므로, *변경 후*(게임 표시)에서는 `[토큰]을`·`[토큰]가`처럼 깔끔하게 나옵니다. (`::name::` 같은 자리표시자나 `<skill>…</skill>` 태그처럼 값이 런타임에 정해지는 자리 뒤는 `을(를)`로 유지됩니다.)
 
 | 분류 | 항목 수 |
 |---|---:|
@@ -34,7 +36,7 @@
 | 용어 · 명칭 통일 | 200 |
 | 고유명사 · 표기 | 35 |
 | 아이템 · 기술 · 상태 이름 | 66 |
-| 그 외 오역 · 문장 교정 | 267 |
+| 그 외 오역 · 문장 교정 | 278 |
 | 미번역 · 설명 명확화 | 8 |
 | UI 문자열 | 26 |
 | 띄어쓰기 | 8 |
@@ -455,7 +457,7 @@ Cathedral(대성당)을 '공회당'으로 오역한 것을 교정했습니다.
 | 1 | `item/TrackersLanguage/name` | 추적자의 요령 | 추적자의 언어 |
 | 2 | `notify/WerewolfPrisoner/title` | ::name::이(가)변했습니다. | ::name::이(가) 변했습니다. |
 | 3 | `item/HerbalBass/name` | 삼씨기름으로 재운 민물농어 | 삼씨기름으로 재운 농어 |
-| 4 | `fiefMission/Mission_AddRelation_Medium/text.title` | 강도에서 강도단 야영지 파괴 | [::kingdomKind::]의 강도단 야영지 파괴 |
+| 4 | `fiefMission/Mission_AddRelation_Medium/text.title` | 강도에서 강도단 야영지 파괴 | [::kingdomKind::]에서 강도단 야영지 파괴 |
 | 5 | `fiefMission/Mission_RemoveRelation_Easy/text.title` | 운송마차에서 오는 운송마차 공격 | [::kingdomKind::]에서 오는 운송마차 공격 |
 | 6 | `element/H1BeastTrackerCampTrackerMaster/npc.name` | 추적대가 테네본 | 추적 대가 테네본 |
 | 7 | `tutorial/TutoPassiveFaction/title` | 진영 지속 기술 | 진영 패시브 기술 |
@@ -576,7 +578,7 @@ Cathedral(대성당)을 '공회당'으로 오역한 것을 교정했습니다.
 | 49 | `element/E2R4HideoutBurgomaster/dialog/VillageAccepted/text` | 아주 좋소. 마을 밖에서 만납시다. 당신네를기다렸다가 공격을 감행하겠소. | 아주 좋소. 마을 밖에서 만납시다. 당신네를 기다렸다가 공격을 감행하겠소. |
 | 50 | `skill/IR2RuinsSkill_Sword2H/desc` | 유닛에게 을 [DMG]를 줍니다. | 유닛에게 [DMG]를 줍니다. |
 | 51 | `fiefLaw/Rehabilitate/desc` | 그다음 해당 포로를 할 수 있습니다. | 그다음 해당 포로를 영입할 수 있습니다. |
-| 52 | `bonus/A2_WerewolfApplyTerror/desc` | 싸움을 시작할 때, 무작위 적 유닛이 [Werewolf] 한 마리당 [LatentTerror]을(를) 얻습니다. | 싸움을 시작할 때, 변신한 [Werewolf] 한 마리당 무작위 적 유닛이 [LatentTerror]을(를) 얻습니다. |
+| 52 | `bonus/A2_WerewolfApplyTerror/desc` | 싸움을 시작할 때, 무작위 적 유닛이 [Werewolf] 한 마리당 [LatentTerror]을(를) 얻습니다. | 싸움을 시작할 때, 변신한 [Werewolf] 한 마리당 무작위 적 유닛이 [LatentTerror]을 얻습니다. |
 | 53 | `element/A1CannibalCaveWifeClone/dialog/Start/text` | 용병대가 오시다니! 저 좀 도와주세요! 강도단이 저희 남편을 덮여서... | 용병대가 오시다니! 저 좀 도와주세요! 강도단이 저희 남편을 덮쳐서... |
 | 54 | `element/A1RuinsRoom5BookDoor/dialog/Start/choices/line1/props.disableReason` | 무리에 사이로 빠져나갈 수 없을 만큼 큰 동물이 한 마리 이상 있습니다. | 무리 사이로 빠져나갈 수 없을 만큼 큰 동물이 한 마리 이상 있습니다. |
 | 55 | `element/H1DesignedMission1Leader/dialog/Start/text` | 용병대가 더 온 겁니까? 군단에서 우릴 쫓으라고 보냈던 사람들이 여러분밖에 없는 줄 아십니까? | 용병대가 더 온 겁니까? 군단에서 우릴 쫓으라고 보냈던 사람들이 여러분이 처음인 줄 아십니까? |
@@ -607,7 +609,7 @@ Cathedral(대성당)을 '공회당'으로 오역한 것을 교정했습니다.
 | 80 | `element/H1BlackmarketReferee/dialog/Renounce/text` | 떠나지 마십시오! 관중들이 이미 관중에서 기다리고 있습니다! | 떠나지 마십시오! 관중들이 이미 관중석에서 기다리고 있습니다! |
 | 81 | `trait/TavernReinforcements/desc` | 근무 중인 양조사와 주방 보조 한 명마다 편안이 ::value:: 증가합니다. | 근무 중인 양조사와 주방 보조 한 명마다 보안이 ::value:: 증가합니다. |
 | 82 | `element/WorldmapSettingManager/dialog/VillagersEnd2/text` | *안식처* 습격에서 시장과 합류합니다. | 여시장과 함께 *안식처* 습격에 합류합니다. |
-| 83 | `element/Fief_Audience44/dialog/Next2/choices/line1/props.tipText` | 부대가 직접 | 부대가 이 무임승차자들을 직접 처리할 것입니다. |
+| 83 | `element/Fief_Audience44/dialog/Next2/choices/line1/props.tipText` | 부대가 직접 | 부대가 직접 무임승차자들을 처리합니다. |
 | 84 | `skill/PrimalWrath/props.descPassiveGroup` | [GROUPTYPE]: 유닛이 [Surrounded] 상태가 아니라면, [Fury] 상태가 됩니다. | [GROUPTYPE]: 유닛이 교전 중이 아니고 [Surrounded] 상태도 아니라면, [Fury] 상태가 됩니다. |
 | 85 | `skill/PitH1_StormSpawner/desc` | 각 라운드가 끝날 때 | 각 라운드가 끝날 때 폭풍이 휘몰아칩니다. |
 | 86 | `element/Brigands8_Leader/dialog/Start/text` | 아, 용병대로군! 느긋하게 산책이나 할까? | 아, 용병대로군! 느긋하게 산책이라도 나온 거야? |
@@ -677,7 +679,7 @@ Cathedral(대성당)을 '공회당'으로 오역한 것을 교정했습니다.
 | 150 | `confessions/ConfessionComfortableCamp/data/line3/choices/line0/texts/line0/text` | [XX]마음에 걸리지만, 별 문제 안 될 거라고 스스로 이해합니다. | [XX]짐이 무겁긴 하지만, 별 문제 안 될 거라고 스스로 이해합니다. |
 | 151 | `skill/BurningPowder/desc` | 범위 안의 유닛에게 [Burning]으로 [DMG]를 줍니다. 휴식까지 [Burning]을 적용합니다. | 범위 안에서 [Burning]이 걸린 유닛에게 [DMG]를 줍니다. [Burning]이 없는 나머지 유닛에게 [Burning]을 적용합니다. |
 | 152 | `skill/BeeArea/desc` | 모기떼 | 벌 떼 |
-| 153 | `skill/GhostLeaderRevenge/desc` | 아군 동물이 죽으면, 유닛이 죽을 때 [GhostLeaderRevenge]을(를) 얻습니다. | 아군 동물이 죽으면, 유닛이 [GhostLeaderRevenge]을(를) 얻습니다. |
+| 153 | `skill/GhostLeaderRevenge/desc` | 아군 동물이 죽으면, 유닛이 죽을 때 [GhostLeaderRevenge]을(를) 얻습니다. | 아군 동물이 죽으면, 유닛이 [GhostLeaderRevenge]를 얻습니다. |
 | 154 | `skill/ThickBoarSkin/desc` | 최대 [Health]이 ::value1::% 미만이면 받는 피해가 0으로 감소합니다. 라운드가 끝날 때, 적용된 [Poison], [Bleeding], [Burning] 효과가 모두 제거됩니다. | 받는 피해가 최대 [Health]의 ::value1::% 미만이면 피해가 0으로 감소합니다. 라운드가 끝날 때, 적용된 [Poison], [Bleeding], [Burning] 효과가 모두 제거됩니다. |
 | 155 | `fiefEvent/Mandate_Blacksmith/consequences.effects/line0/desc` | ::target2:: 지구 안의 건물 생산이 ::target:: 감소합니다. | ::target2:: 지구 안의 건물로 인해 ::target:: 생산이 감소합니다. |
 | 156 | `element/G2CompanionHeadquarterMaitredArme/dialog/Mace1/text` | 다섯 왕국에 소문이 들불처럼 번지고 있지. 둔기를 다루는 솜씨를 두고 곡예사들 사이에 논쟁이 끊임없이 이어지고 있다네! 몇몇 쉽사리 흥분하는 이들은 자네와 나를 비교하기까지 한다니까! 하하! 다들 농담도 잘하지! | 다섯 왕국에 소문이 들불처럼 번지고 있어. 너희가 둔기를 다루는 솜씨는 곡예사들 사이에서도 끝없는 화젯거리지! 몇몇 쉽게 흥분하는 녀석들은 너희를 나와 비교하기까지 한다니까! 하하! 참 웃기는 녀석들! |
@@ -994,6 +996,113 @@ Cathedral(대성당)을 '공회당'으로 오역한 것을 교정했습니다.
 
 > 집단명은 v3.5.0에서 잠시 「학자」로 바뀌었으나, 게임 내 **직업 「학자」**(`Scholar`)와 헷갈려 「대학생」으로 확정했습니다. 직업 「학자」는 그대로 둡니다.
 
+### 11. v3.6.0 추가 교정
+
+위 1~10은 v3.5.1까지의 내용입니다. v3.6.0은 **파덴사의 기사(Knights of Fardensa) DLC 스킬**과 비-DLC 스킬의 **오역 · 동작 불일치**, 기병 계통 목표(goal)의 조건·표기 누락을 정리해 **66행**을 반영했고, 그 결과 `export_ko.xml` **970→1024개 노드**가 되었습니다(`texts_ko.xml` **32→34** · `data.cdb` 10은 변동 없음).
+
+#### 11-1. DLC 스킬 오역 · 직역투 — export 19건
+
+원문(FR·EN)과 인게임 코드를 대조해 확정한 오역·직역투입니다.
+
+| 위치 | 변경 전 | 변경 후 |
+|---|---|---|
+| `skill/HeavyHelmetNobleGuard/desc` | 이 유닛이 교전하지 않은 유닛에게서 [DamageReducePercent]를 ::percent_value1:: 적게 받습니다. 이 유닛이 교전하지 않은 유닛에게서 [DamageBonusPercent]를 ::percent_value2:: 더 받습니다. | 이 유닛은 교전 중이 아닌 상대에게서 [DamageReducePercent]가 ::percent_value1:: 감소합니다. 이 유닛과 교전 중인 상대에게서는 [DamageBonusPercent]가 ::percent_value2:: 증가합니다. |
+| `skill/Champion21Shot/desc` | ::value2::미터 **안**의 유닛을 상대로 [DamageBonusPercent]이 | ::value2::미터 **이상 떨어진** 유닛을 상대로 [DamageBonusPercent]가 |
+| `skill/FugitiveMaceDeserters2/desc` | 타격마다 [Poison] 1, [Corrosion] 1, [Fever] 1을 무작위로 적용합니다. | 타격마다 [Poison] 1, [Corrosion] 1, [Fever] 1 중 하나를 무작위로 적용합니다. |
+| `skill/SupremeKnight/desc` | 전투가 끝날 때, 유닛이 [MoveThrough]을(를) 얻습니다. | 전투가 끝날 **때까지** 유닛이 [MoveThrough]을 얻습니다. |
+| `skill/SupremeKnight_Skill/desc` | 기술을 초기화합니다. | 기술을 초기화합니다. 이 기술은 [Momentum]를 생성하지 않습니다. |
+| `skill/GosenbergElite/desc` | 부대의 [Morale]가 약간 감소했습니다.<br><br>부대가 [Noble] 유닛을 처치하면, 해당 사망으로 [Morale]가 더 부여됩니다. | 부대의 [Morale]가 상당히 감소합니다.<br><br>부대가 [Noble] 유닛을 처치하면, [Morale]를 더 많이 얻습니다. |
+| `skill/GosenbergElite/props.descPassiveGroup` | [GROUPTYPE]: 부대가 획득하는 [Morale]가 약간 감소했습니다.<br><br>부대가 [Noble] 유닛을 처치하면, 해당 사망으로 [Morale]가 더 부여됩니다. | [GROUPTYPE]: 부대가 획득하는 [Morale]가 상당히 감소합니다.<br><br>부대가 [Noble] 유닛을 처치하면, [Morale]를 더 많이 얻습니다. |
+| `skill/IntrepidTroup/desc` | 첫 번째 라운드 동안, 귀족 경비대가 추가 [DamageBonusPercent]를 ::percent_value1:: 주지만, 그들이 [DamageTakenPercent]가 ::percent_value2:: 증가합니다. | 귀족 경비대가 [DamageBonusPercent]를 ::percent_value1:: 더 주지만, [DamageTakenPercent]가 ::percent_value2:: 증가합니다. |
+| `skill/IntrepidTroup/props.descPassiveGroup` | [GROUPTYPE]: 첫 번째 라운드 동안, 귀족 경비대가 추가 [DamageBonusPercent]를 ::percent_value1:: 주지만, 그들은 [DamageTakenPercent]가 ::percent_value2:: 증가합니다. | [GROUPTYPE]: 귀족 경비대가 [DamageBonusPercent]를 ::percent_value1:: 더 주지만, [DamageTakenPercent]가 ::percent_value2:: 증가합니다. |
+| `skill/BeltAccBurnCloak/desc` | 근처에서 [Burning]이 적용된 적이 죽으면, 유닛이 ::value1::턴 동안 [PitDodge] 및 [Victorious]를 얻습니다. | [Burning]이 적용된 적이 이 유닛에 인접한 상태에서 죽으면, 유닛이 ::value1::턴 동안 [Victorious] 및 다음 공격 1회를 회피하는 [PitDodge]를 얻습니다. |
+| `item/BeltHorseMomentum/name` | 농민 깃털 | **꿩 깃털** |
+| `skill/BeltHorseMomentum/desc` | 전투의 첫 번째 움직임으로 추가 [Momentum]를 ::value:: 생성합니다. | [MomentumPassive]를 보유하면, 전투의 첫 번째 움직임으로 추가 [Momentum]를 ::value:: 생성합니다. |
+| `skill/Exhorted/desc` | **범위 안의 유닛과** 모든 아군이 ::value1::라운드 동안 [Zeal] 상태가 됩니다. | **이 유닛과** 범위 안의 모든 아군이 ::value1::라운드 동안 [Zeal] 상태가 됩니다. |
+| `skill/GeneralStrike/desc` | 해당 안의 유닛과 ::dist::미터 안의 모든 아군이 | 이 유닛과 ::dist::미터 안의 모든 아군이 |
+| `skill/ImpetuousStrike/desc` | 대상의 무기에만 [Lassitude] **상태가 됩니다.** | 대상의 무기에 **맞는** [Lassitude]**을 얻습니다.** |
+| `skill/SettingCharge/desc` | ::value1::미터 뒤로 밀며**며**, | ::value1::미터 뒤로 밀며, |
+| `skill/SkillfullMutilation/desc` | [Movement] **후** ::percent_value2::를 회복합니다. | [Movement] **의** ::percent_value2::를 회복합니다. |
+| `skill/AnimAccSauvage/desc` | 한 라운드에 이 유닛이 처음으로 받을 때, [AnimalMarkedBonus] 및 [Savagery]을 ::rageNb:: 얻습니다. | 한 라운드에 이 유닛이 처음으로 피해를 받으면, [AnimalMarkedBonus]를 ::rageNb:: 얻고 [Savagery]를 얻습니다. |
+| `skill/PitH1_4_HitStun/desc` | 유닛이 타격당하면, 라운드가 끝날 때까지 [Stun]합니다. | 유닛이 타격당하면, 라운드가 끝날 때까지 [Stun]을 얻습니다. |
+
+#### 11-2. 동작 불일치 · 수치 · 부호 — export 14건
+
+문구가 실제 인게임 동작과 어긋나던 것을 코드 기준으로 맞췄습니다(취약↔미세 골절, 비율↔고정, 감소↔증가, 초과↔이상 등).
+
+| 위치 | 변경 전 | 변경 후 |
+|---|---|---|
+| `skill/LanceAlazar/desc` | ::value1::라운드 동안 [Vulnerability]을(를) 적용합니다. | ::value1::라운드 동안 [Breach]을 적용합니다. |
+| `skill/ChargedShot/desc` | [Health]의 ::value1::%만큼 피해를 받습니다. | ::value1::만큼 피해를 받습니다. |
+| `skill/SnowIris/desc` | **[Dying] 아군 하나를** 치유하고 **해당 아군이 보유한** 최대 [Health]의 ::value1::%를 얻습니다.<br>모든 [Poison], [Bleeding], [Burning] 중첩을 제거합니다. | [Dying] **상태를** 치유하고, **자신의** 최대 [Health]의 ::value1::%를 얻습니다.<br>모든 [Poison]·[Bleeding]·[Burning] 중첩을 제거합니다. |
+| `skill/Comfrey/desc` | **[Dying] 아군 하나를** 치유하고 **해당 아군이 보유한** 최대 [Health]의 ::value1::%를 얻습니다.<br>모든 [Poison], [Bleeding], [Burning] 중첩을 제거합니다. | [Dying] **상태를** 치유하고, **자신의** 최대 [Health]의 ::value1::%를 얻습니다.<br>모든 [Poison]·[Bleeding]·[Burning] 중첩을 제거합니다. |
+| `skill/AxeBeast/desc` | **유닛에게** 남은 [Health]이 ::value1::%를 넘는다면, | **대상의** 남은 [Health]이 ::value1::%를 넘는다면, |
+| `skill/MouAccAlone/desc` | [DamageTakenPercent]가 ::percent_value2:: **감소**합니다 | [DamageTakenPercent]가 ::percent_value2:: **증가**합니다 |
+| `skill/SteelAndHoof/desc` | 유닛에게 공격이 적중되면, **공격자에게 &lt;skill&gt;Horse_Attack&lt;/skill&gt;을(를) 발동하고, [Deflection]을(를) 얻습니다.** | 유닛에게 공격이 적중되면 **[Deflection]을 얻습니다. 공격자가 인접해 있으면**, 공격자에게 &lt;skill&gt;Horse_Attack&lt;/skill&gt;을(를) 발동합니다. |
+| `skill/RefinedMechanism/desc` | [Movement]을(를) ::value1:: 소모하여 | [Movement]을 ::value1::**의 2배만큼** 소모하여 |
+| `skill/MouAccMomBleed/desc` | ::value:: **넘게** 보유한 상태에서 | ::value:: **이상** 보유한 상태에서 |
+| `skill/MouAccMomBurn/desc` | ::value:: **넘게** 보유한 상태에서 | ::value:: **이상** 보유한 상태에서 |
+| `skill/OilAntiHorse/desc` | 최대 [Health]이 **유닛보다 더 많은** 대상을 상대로 | 최대 [Health]이 **이 유닛 이상인** 대상을 상대로 |
+| `skill/OilMomentumStrike/desc` | ::value1::미터 **넘게** 이동했다면 | ::value1::미터 **이상** 이동했다면 |
+| `skill/ValorousAdventurer/desc` | 유닛의 [Stability]이 ::percent_value1::**보다 높다면**, [DamageBonusPercent]이(가) ::percent_dmg1:: 증가합니다. 그렇지 않고 유닛의 [Stability]이 ::percent_value2::**보다 높다면**, [DamageBonusPercent]이(가) ::percent_dmg2:: 증가합니다. | 유닛의 [Stability]이 ::percent_value1:: **이상**이면, [DamageBonusPercent]가 ::percent_dmg1:: 증가합니다. 그렇지 않고 유닛의 [Stability]이 ::percent_value2:: **이상**이면, [DamageBonusPercent]가 ::percent_dmg2:: 증가합니다. |
+| `skill/ValorousAdventurer/levels/line0/desc` | … ::percent_value1::**보다 높다면** … ::percent_value2::**보다 높다면** …<br><br>전투 동안 유닛의 [Stability]이 ::percent_value3:: 미만으로 떨어지지 않는 한 기술의 효과가 두 배가 됩니다. | … ::percent_value1:: **이상**이면 … ::percent_value2:: **이상**이면 …<br><br>전투 동안 유닛의 [Stability]이 ::percent_value3:: 미만으로 떨어지지 않는 한 기술의 효과가 두 배가 됩니다. |
+
+#### 11-3. 「최대 체력」 소실 복원 — export 17건 (18곳)
+
+49836 업데이트에서 Shiro가 `[MaxHealth]` 토큰을 삭제하고 `[Health]`로 통합하면서(FR 원문도 동일하게 소실) "최대 체력의 N%"를 뜻하던 자리의 **「최대」가 사라졌습니다.** 실제 동작은 최대 체력 기준이므로 「최대」를 복원했습니다(구버전 `[MaxHealth]` 대조로 확정).
+
+| 위치 | 변경 전 | 변경 후 |
+|---|---|---|
+| `skill/CagedZombie/desc` | … [Health]의 ::percent_value::에 해당하는 피해를 … [Slowdown]를적용합니다. | … **최대** [Health]의 ::percent_value::에 해당하는 피해를 … [Slowdown]을 ::value1:: 적용합니다. |
+| `skill/DaggerSpe5Skill2/desc` | [Health]의 ::value2::% | **최대** [Health]의 ::value2::% |
+| `skill/DefenseBeast/desc` | [Health]이 [Health]의 ::value2::% | [Health]이 **최대** [Health]의 ::value2::% |
+| `skill/FistSpe5Skill3/desc` | 즉시 [Health]의 ::value1::% | 즉시 **최대** [Health]의 ::value1::% |
+| `skill/MonstrousSkin/desc` | [Health]의 ::maxDmgPercent::% | **최대** [Health]의 ::maxDmgPercent::% |
+| `skill/OilApothecary/desc` | 아군 옆에서 턴을 마치고 교전하지 않을 때마다, [Health]의 ::value1::%만큼 **해당 아군을** 치유합니다. | 아군 옆에서 턴을 마치고 교전하지 않을 때마다, **그 아군을 최대** [Health]의 ::value1::%만큼 치유합니다. |
+| `skill/HuntBonusTwoDamaged/desc` | 동물 집단의 ::count::유닛이 **남은** [Health]의 ::hp::%**와** [Fury] **상태로** 전투를 시작합니다. | 동물 집단의 ::count::유닛이 **최대** [Health]의 ::hp::% **상태로** [Fury]**를 얻고** 전투를 시작합니다. |
+| `skill/PoisonTransmission/desc` | [Health]의 ::n2::% | **최대** [Health]의 ::n2::% |
+| `skill/Rally/desc` | [Health]의 ::heal::% | **최대** [Health]의 ::heal::% |
+| `skill/BeltAccBlockTerror/desc` | [Health]의 ::value1::% | **최대** [Health]의 ::value1::% |
+| `skill/BeltAccHealCostly/desc` | [Health]의 ::val1::% | **최대** [Health]의 ::val1::% |
+| `skill/PitH1_BossPassive/desc` | [Health]의 ::value1::% | **최대** [Health]의 ::value1::% |
+| `skill/Pit04Battle04Skill01/desc` | [Health]의 ::value1::% | **최대** [Health]의 ::value1::% |
+| `status/HealingSmoke/desc` | [Health]의 ::value::% | **최대** [Health]의 ::value::% |
+| `status/Cramp/desc` | [Health]의 ::percent_value:: | **최대** [Health]의 ::percent_value:: |
+| `status/Inhalation/desc` | [Health]의 ::percent_value:: | **최대** [Health]의 ::percent_value:: |
+| `status/Censer_lvl12_status/desc` | [Health]의 ::percent_value:: | **최대** [Health]의 ::percent_value:: |
+
+#### 11-4. `%` 중복 정리 — export 5건
+
+`::percent_valueN::` · `::percent::` · `::percent_dmgN::` 토큰은 **값 자체에 `%`가 포함**되므로, 뒤에 `%`를 덧붙이면 인게임에 `%%`로 두 번 표시됩니다. 반면 `::valueN::` · `[ATTR_n]` 같은 순수 숫자 토큰은 `%`를 직접 붙여야 합니다.
+
+| 위치 | 변경 전 | 변경 후 |
+|---|---|---|
+| `skill/ImpenetrableRampart/desc` | 피해의 ::percent_value1::**%**를 흡수합니다. | 피해의 ::percent_value1::를 흡수합니다. |
+| `skill/ImpenetrableRampart/levels/line0/desc` | 피해의 ::percent_value1::**%**를 흡수합니다. | 피해의 ::percent_value1::를 흡수합니다. |
+| `bonus/WorldBallistaFirerateBonus/desc` | ::percent_value::**%** | ::percent_value:: |
+| `counter/TavernFactorComfortSales/desc` | +**%**::percent:: | +::percent:: |
+| `counter/TavernFactorClientPriceTolerance/desc` | +::percent::**%** | +::percent:: |
+
+#### 11-5. 기병 계통 목표(goal) · 스킬 desc · UI 라벨 — export 10건 · texts 1건
+
+기병(호스맨) 계통 목표의 조건·수치·세력 표기 누락과 스킬 desc 정확도를 원문(EN/FR) 기준으로 교정했습니다. 목표는 해금판과 업그레이드판이 같은 결함을 공유해 함께 손댔습니다.
+
+| 위치 | 변경 전 | 변경 후 |
+|---|---|---|
+| `skill/EnragedCruelty/desc` · `levels/line0/desc` | 밀기에 당한 유닛은 같은 양의 피해를 받습니다. | 밀려난 대상이 부딪친 다른 유닛은 같은 양의 피해를 받습니다. |
+| `goal/HorsemanSkilltree14/desc` · `_upgrade` | [Stability]이 ::validateCond[0].subCond[0].val(%):: 넘게 있으면 피해를 줍니다. | [Stability]이 ::validateCond[0].subCond[0].val(%):: 미만일 때 피해를 줍니다. |
+| `texts` `unit_info/skill_goal_unlock` · `skill_goal_upgrade` | 해제 대상 / 업그레이드 대상 | 해금 조건 / 업그레이드 조건 |
+| `goal/HorsemanSkilltree11/desc` · `_upgrade` | [Momentum]이(가) … 넘게 있으면 피해를 줍니다. | [Momentum]이(가) … 이상일 때 피해를 줍니다. |
+| `goal/HorsemanSkilltree33/desc` · `_upgrade` | 아군에게 인접해 있는 동안 공격받습니다. | 아군 한 명에게 / 아군 두 명에게 인접해 있는 동안 공격받습니다. |
+| `skill/Adaptation/desc` · `levels/line0/desc` | 라운드당 자세를 한 번 이상 바꿀 수 있습니다. | 라운드당 자세를 여러 번 바꿀 수 있습니다. |
+| `skill/BeltAccMultipleHit/desc` | 적을 한 명 이상 타격할 때마다 | 적을 여러 명 타격할 때마다 |
+| `goal/HorsemanSkilltree34/desc` · `_upgrade` | 교단의 대리인 무리를 물리칩니다. | 심문단, 경비대, 왕의 기사단, 군단을 상대로 전투에서 승리합니다. |
+| `goal/HorsemanSkilltree22/desc` · `_upgrade` · `HorsemanSkilltree24/desc` · `_upgrade` | 적 ::validateCond[0].val::명 이상에게 / 각기 다른 적 ::validateCond[0].val::명에게 | 전투·턴 동안 각기 다른 적 ::validateCond[0].val::명 이상에게 |
+| `bonus/Gosenberg_1_SportMastery/desc` | ::percent_value:: | ::percent:: |
+| `tutorial/TutoAdvancedClasses_Horseman/texts/line0/desc` | 자동을 | 자동으로 |
+
+> 이상 66행은 모두 인게임 코드(script) 또는 9개 언어 원문 대조로 확정했습니다. 같은 이유로 이미 반영돼 있던 항목(「찢긴 상처」 붙여쓰기 · 「광란」 최대 체력 보강 · 「준비 완료」 `%` 중복)은 신규 행 없이 처리했습니다.
+
 ## 제작·검증 방식
 
 이 모드는 XML을 손으로 고친 것이 아니라, **변경 규칙을 한 곳에 모은 규칙표**에서 **자동으로 패치를 생성**하는 방식으로 제작했습니다.
@@ -1034,9 +1143,10 @@ WTMM에서 모드를 체크 해제한 뒤 **변경 적용** 하면 원래(vanill
 | v3.1.0 | 2026-12-05 | 뱃머리 장식 '선수상' 접미어 통일 + 헥터 퀘스트 표기 교정. |
 | v3.2.0 | 2026-12-06 | 선술집 교대근무 보고서 오역 수정. |
 | v3.3.0 | 2026-12-09~10 | 전수 오역 검토 결과 540건 반영 (+ 띄어쓰기 8건). |
-| v3.4.0 | 2026-12-10 | 고문서(Codex) 시리즈 35건 재번역. |
+| v3.4.0 | 2026-12-10 | 고문서(Codex) 시리즈 재번역 — 28건. |
 | v3.5.0 | 2026-12-11 | 신버전(v1.0.49836, Knights of Fardensa) 대응 — 신버전 기준 재산출(export 933) 및 조사 494곳 재확정. |
-| **v3.5.1** | 2026-12-16 | 늑대인간 휴식 경고 오역, 화상 전문화 설명, 신규 오역 30행, 인장 설명, 상태 툴팁 10개 스킬(data.cdb), 툴레 조사 교정, 「장학생」→「대학생」 표기 교정 (export 970 / texts 32 / data.cdb 10). **현재 버전.** |
+| v3.5.1 | 2026-12-16 | 늑대인간 휴식 경고 오역, 화상 전문화 설명, 신규 오역 30행, 인장 설명, 상태 툴팁 10개 스킬(data.cdb), 툴레 조사 교정, 「장학생」→「대학생」 표기 교정 (export 970 / texts 32 / data.cdb 10). |
+| **v3.6.0** | 2026-12-20 | 파덴사의 기사 DLC·비-DLC 스킬 오역·동작 불일치, 「최대 체력」 소실 복원, `%` 중복 정리, 기병 계통 목표(goal) 조건·표기 교정 (export 1024 / texts 34 / data.cdb 10). **현재 버전.** |
 
 ---
 
