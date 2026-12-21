@@ -19,7 +19,7 @@ An unofficial patch that fixes **mistranslations, untranslated text, non-standar
 |---|---|
 | Game | Wartales (Shiro Games) v1.0.49997 (Knights of Fardensa) |
 | Targets | `lang/export_ko.xml`, `lang/texts_ko.xml` and `data.cdb` inside `res.pak` |
-| Scale | `export_ko.xml` **1024 nodes** · `texts_ko.xml` **34 nodes** · `data.cdb` **10 skills** |
+| Scale | `export_ko.xml` **1041 nodes** · `texts_ko.xml` **34 nodes** · `data.cdb` **10 skills** |
 | Method | JACKOB `xmlMerge` (export/texts) + `cdbPatch` (data.cdb) — does not overwrite the game files, only replaces the **changed nodes** |
 | Requires | **WTMM** (latest recommended) |
 | Updated | 2026-12-20 (v3.6.0) |
@@ -999,7 +999,7 @@ The tavern regulars group `groupType/Scholars` was labeled "장학생" (scholars
 
 ### 11. Additional fixes in v3.6.0
 
-Sections 1–10 above cover everything up to v3.5.1. v3.6.0 addresses the **mistranslations and behavior mismatches** in the **Knights of Fardensa DLC skills** and non-DLC skills, plus missing conditions and wording in the Horseman skill-tree goals, applying **66 rows**; as a result `export_ko.xml` went from **970 to 1024 nodes** (`texts_ko.xml` **32 to 34**; `data.cdb` 10 is unchanged).
+Sections 1–10 above cover everything up to v3.5.1. v3.6.0 addresses the **mistranslations and behavior mismatches** in the **Knights of Fardensa DLC skills** and non-DLC skills, plus missing conditions and wording in the Horseman skill-tree goals, and further **unifies the Horseman goal wording** and **corrects the "Merciless Herald" description**, applying **100 rows**; as a result `export_ko.xml` went from **970 to 1041 nodes** (`texts_ko.xml` **32 to 34**; `data.cdb` 10 is unchanged).
 
 #### 11-1. DLC skill mistranslations & literal phrasing — export, 19 items
 
@@ -1084,16 +1084,16 @@ The `::percent_valueN::` · `::percent::` · `::percent_dmgN::` tokens **already
 | `counter/TavernFactorComfortSales/desc` | +**%**::percent:: | +::percent:: |
 | `counter/TavernFactorClientPriceTolerance/desc` | +::percent::**%** | +::percent:: |
 
-#### 11-5. Horseman skill-tree goals, skill descriptions & UI labels — export 10 items · texts 1 item
+#### 11-5. Horseman skill-tree goals, skill descriptions & UI labels — export 20 items · texts 1 item
 
-The Horseman skill-tree goals had missing conditions, values and faction wording, and some skill descriptions needed correction; all were fixed against the originals (EN/FR). Each goal's unlock page and upgrade page shared the same defect, so both were corrected together.
+The Horseman skill-tree goals had missing conditions, values and faction wording, and some skill descriptions needed correction; all were fixed against the originals (EN/FR). Each goal's unlock page and upgrade page shared the same defect, so both were corrected together. The wording of the **16 Horseman goal pairs was also unified** — conditional phrasing ("when/if …") was rewritten as the **goal-statement form** matching the FR originals (all imperative), gauge names `[Stability]`/`[Momentum]` were replaced with the in-game labels **「안정」/「기세」**, comparison wording ("넘게"/"최소") with **이상/이하/미만**, and the turn verb "끝냅니다" with **「마칩니다」**.
 
 | Location | Before | After |
 |---|---|---|
 | `skill/EnragedCruelty/desc` · `levels/line0/desc` | 밀기에 당한 유닛은 같은 양의 피해를 받습니다. | 밀려난 대상이 부딪친 다른 유닛은 같은 양의 피해를 받습니다. |
-| `goal/HorsemanSkilltree14/desc` · `_upgrade` | [Stability]이 ::validateCond[0].subCond[0].val(%):: 넘게 있으면 피해를 줍니다. | [Stability]이 ::validateCond[0].subCond[0].val(%):: 미만일 때 피해를 줍니다. |
+| `goal/HorsemanSkilltree14/desc` · `_upgrade` | [Stability]이 ::validateCond[0].subCond[0].val(%):: 넘게 있으면 피해를 줍니다. | **안정이** ::validateCond[0].subCond[0].val(%):: **미만인 상태로** 피해를 줍니다. |
 | `texts` `unit_info/skill_goal_unlock` · `skill_goal_upgrade` | 해제 대상 / 업그레이드 대상 | 해금 조건 / 업그레이드 조건 |
-| `goal/HorsemanSkilltree11/desc` · `_upgrade` | [Momentum]이(가) … 넘게 있으면 피해를 줍니다. | [Momentum]이(가) … 이상일 때 피해를 줍니다. |
+| `goal/HorsemanSkilltree11/desc` · `_upgrade` | [Momentum]이(가) … 넘게 있으면 피해를 줍니다. | **기세가** … **이상인 상태로** 피해를 줍니다. |
 | `goal/HorsemanSkilltree33/desc` · `_upgrade` | 아군에게 인접해 있는 동안 공격받습니다. | 아군 한 명에게 / 아군 두 명에게 인접해 있는 동안 공격받습니다. |
 | `skill/Adaptation/desc` · `levels/line0/desc` | 라운드당 자세를 한 번 이상 바꿀 수 있습니다. | 라운드당 자세를 여러 번 바꿀 수 있습니다. |
 | `skill/BeltAccMultipleHit/desc` | 적을 한 명 이상 타격할 때마다 | 적을 여러 명 타격할 때마다 |
@@ -1101,8 +1101,19 @@ The Horseman skill-tree goals had missing conditions, values and faction wording
 | `goal/HorsemanSkilltree22/desc` · `_upgrade` · `HorsemanSkilltree24/desc` · `_upgrade` | 적 ::validateCond[0].val::명 이상에게 / 각기 다른 적 ::validateCond[0].val::명에게 | 전투·턴 동안 각기 다른 적 ::validateCond[0].val::명 이상에게 |
 | `bonus/Gosenberg_1_SportMastery/desc` | ::percent_value:: | ::percent:: |
 | `tutorial/TutoAdvancedClasses_Horseman/texts/line0/desc` | 자동을 | 자동으로 |
+| `goal/HorsemanSkilltree12/desc` · `_upgrade` | [Stability]이 ::validateCond[0].subCond[0].val(%):: 넘게 있으면 피해를 줍니다. | **안정이** ::validateCond[0].subCond[0].val(%):: **이상인 상태로** 피해를 줍니다. |
+| `goal/HorsemanSkilltree13/desc` · `_upgrade` | 인접한 적이 ::validateCond[0].subCond[0].val::명 이상**이면** 턴을 마칩니다. | **적** ::validateCond[0].subCond[0].val::명 **이상에게 인접한 상태로** 턴을 마칩니다. |
+| `goal/HorsemanSkilltree15/desc` · `_upgrade` | **전투를 중단하고** 적 한 명에게 인접한 상태로 턴을 마칩니다. | **교전하지 않은 채** 적 한 명에게 인접한 상태로 턴을 마칩니다. |
+| `goal/HorsemanSkilltree23/desc` · `_upgrade` | 한 라운드 동안 **최소** 적 ::validateCond[0].val::명에게 공격받습니다. | 한 라운드 동안 적 ::validateCond[0].val::명 **이상**에게 공격받습니다. |
+| `goal/HorsemanSkilltree25/desc` · `_upgrade` | … ::validateCond[0].subCond[0].val::개 이상 적용된 상태로 한 턴 이상을 **끝냅니다**. | … ::validateCond[0].subCond[0].val::개 이상 적용된 상태로 한 턴 이상을 **마칩니다**. |
+| `goal/HorsemanSkilltree31/desc` · `_upgrade` | 한 라운드 동안 ::validateCond[0].subCond[1].val::회 **넘게 타격받지 않습니다**. | 한 라운드 동안 ::validateCond[0].subCond[1].val::회 **이하로 타격받습니다**. |
+| `goal/HorsemanSkilltree32/desc` · `_upgrade` | [Stability]이 ::validateCond[0].subCond[0].subCond[0].val(%):: 미만인 상태로는 한 턴도 끝내지 않고 전투를 마칩니다. | 전투 동안 **안정이** ::validateCond[0].subCond[0].subCond[0].val(%):: 미만인 상태로는 **턴을 마치지 않습니다**. |
+| `goal/HorsemanSkilltree35/desc` · `_upgrade` | … ::validateCond[0].subCond[0].val::가지 이상의 보너스 유형이 적용된 상태로 한 턴 이상을 **끝냅니다**. | … ::validateCond[0].subCond[0].val::가지 이상의 보너스 유형이 적용된 상태로 한 턴 이상을 **마칩니다**. |
+| `goal/HorsemanSkilltree4/desc` | 단일 공격으로 ::validateCond[0].val::**유닛을** 처치합니다. | 단일 공격으로 **유닛** ::validateCond[0].val::**명을** 처치합니다. |
+| `skill/MercilessHerald/desc` · `levels/line0/desc` | … ::percent_value1::**에 도달하면** … | … ::percent_value1:: **이하로 떨어지면** … |
 
-> All 66 rows above were confirmed against the in-game code (script) or the 9-language originals. Items already handled for the same reason (the "찢긴 상처" spacing, the "광란" max-Health reinforcement, and the "준비 완료" `%` duplication) were processed without new rows.
+> All 100 rows above were confirmed against the in-game code (script) or the 9-language originals. Items already handled for the same reason (the "찢긴 상처" spacing, the "광란" max-Health reinforcement, and the "준비 완료" `%` duplication) were processed without new rows.
+> "Merciless Herald" (`skill/MercilessHerald`) triggers in code when **stability falls to 50% or below (25% for Lv2)** of the maximum, but the original and all nine localizations say "reaches", so the original itself disagrees with the code. The KO text faithfully followed the original and is not a mistranslation; only the **Korean** was adjusted to match the code ("or below"); the original and other languages are left untouched.
 
 ## How it is built & verified
 
@@ -1147,7 +1158,7 @@ Untick the mod in WTMM and press **Apply Changes** to restore the original (vani
 | v3.4.0 | 2026-12-10 | Re-translated the Codex series — 28 entries. |
 | v3.5.0 | 2026-12-11 | Support for the new game version (v1.0.49836, Knights of Fardensa) — rebuilt against the new base (export 933) and re-confirmed 494 particle fixes. |
 | v3.5.1 | 2026-12-16 | Werewolf rest-warning mistranslation, Burning mastery description, 30 new mistranslations, insignia description, 10 skill tooltip statuses (data.cdb), Tules dative fix, and "장학생" → "대학생" naming fix (export 970 / texts 32 / data.cdb 10). |
-| **v3.6.0** | 2026-12-20 | Knights of Fardensa DLC & non-DLC skill mistranslations and behavior mismatches, "max Health" (최대) restoration, `%` duplication cleanup, and Horseman skill-tree goal condition/wording fixes (export 1024 / texts 34 / data.cdb 10). **Current version.** |
+| **v3.6.0** | 2026-12-20 | Knights of Fardensa DLC & non-DLC skill mistranslations and behavior mismatches, "max Health" (최대) restoration, `%` duplication cleanup, Horseman skill-tree goal condition/wording fixes **and wording unification**, and "Merciless Herald" description correction (export 1041 / texts 34 / data.cdb 10). **Current version.** |
 
 ---
 
