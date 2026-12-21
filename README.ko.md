@@ -1085,14 +1085,14 @@ Cathedral(대성당)을 '공회당'으로 오역한 것을 교정했습니다.
 
 #### 11-5. 기병 계통 목표(goal) · 스킬 desc · UI 라벨 — export 20건 · texts 1건
 
-기병(호스맨) 계통 목표의 조건·수치·세력 표기 누락과 스킬 desc 정확도를 원문(EN/FR) 기준으로 교정했습니다. 목표는 해금판과 업그레이드판이 같은 결함을 공유해 함께 손댔습니다. 이어서 **기병 계통 목표 16쌍의 문형·어휘를 하나로 통일**했습니다 — 조건-효과형("~때/~면 …합니다")을 FR 원문(전부 명령형·목표서술)에 맞춰 **목표서술형**으로, 게이지 명칭 `[Stability]` · `[Momentum]`을 인게임 표기 **「안정」 · 「기세」**로, 비교 표현 「넘게 · 최소」를 **이상/이하/미만**으로, 턴 동사 「끝냅니다」를 **「마칩니다」**로 정리했습니다.
+기병(호스맨) 계통 목표의 조건·수치·세력 표기 누락과 스킬 desc 정확도를 원문(EN/FR) 기준으로 교정했습니다. 목표는 해금판과 업그레이드판이 같은 결함을 공유해 함께 손댔습니다. 이어서 **기병 계통 목표 16쌍의 문형·어휘를 하나로 통일**했습니다 — 조건-효과형("~때/~면 …합니다")을 FR 원문(전부 명령형·목표서술)에 맞춰 **목표서술형**으로, 게이지 토큰 `[Stability]` · `[Momentum]`은 **표기 그대로 유지**(게임이 런타임에 「안정」 · 「기세」로 치환), 비교 표현 「넘게 · 최소」를 **이상/이하/미만**으로, 턴 동사 「끝냅니다」를 **「마칩니다」**로 정리했습니다.
 
 | 위치 | 변경 전 | 변경 후 |
 |---|---|---|
 | `skill/EnragedCruelty/desc` · `levels/line0/desc` | 밀기에 당한 유닛은 같은 양의 피해를 받습니다. | 밀려난 대상이 부딪친 다른 유닛은 같은 양의 피해를 받습니다. |
-| `goal/HorsemanSkilltree14/desc` · `_upgrade` | [Stability]이 ::validateCond[0].subCond[0].val(%):: 넘게 있으면 피해를 줍니다. | **안정이** ::validateCond[0].subCond[0].val(%):: **미만인 상태로** 피해를 줍니다. |
+| `goal/HorsemanSkilltree14/desc` · `_upgrade` | [Stability]이 ::validateCond[0].subCond[0].val(%):: 넘게 있으면 피해를 줍니다. | [Stability]이 ::validateCond[0].subCond[0].val(%):: **미만인 상태로** 피해를 줍니다. |
 | `texts` `unit_info/skill_goal_unlock` · `skill_goal_upgrade` | 해제 대상 / 업그레이드 대상 | 해금 조건 / 업그레이드 조건 |
-| `goal/HorsemanSkilltree11/desc` · `_upgrade` | [Momentum]이(가) … 넘게 있으면 피해를 줍니다. | **기세가** … **이상인 상태로** 피해를 줍니다. |
+| `goal/HorsemanSkilltree11/desc` · `_upgrade` | [Momentum]이(가) … 넘게 있으면 피해를 줍니다. | [Momentum]이(가) … **이상인 상태로** 피해를 줍니다. |
 | `goal/HorsemanSkilltree33/desc` · `_upgrade` | 아군에게 인접해 있는 동안 공격받습니다. | 아군 한 명에게 / 아군 두 명에게 인접해 있는 동안 공격받습니다. |
 | `skill/Adaptation/desc` · `levels/line0/desc` | 라운드당 자세를 한 번 이상 바꿀 수 있습니다. | 라운드당 자세를 여러 번 바꿀 수 있습니다. |
 | `skill/BeltAccMultipleHit/desc` | 적을 한 명 이상 타격할 때마다 | 적을 여러 명 타격할 때마다 |
@@ -1100,13 +1100,13 @@ Cathedral(대성당)을 '공회당'으로 오역한 것을 교정했습니다.
 | `goal/HorsemanSkilltree22/desc` · `_upgrade` · `HorsemanSkilltree24/desc` · `_upgrade` | 적 ::validateCond[0].val::명 이상에게 / 각기 다른 적 ::validateCond[0].val::명에게 | 전투·턴 동안 각기 다른 적 ::validateCond[0].val::명 이상에게 |
 | `bonus/Gosenberg_1_SportMastery/desc` | ::percent_value:: | ::percent:: |
 | `tutorial/TutoAdvancedClasses_Horseman/texts/line0/desc` | 자동을 | 자동으로 |
-| `goal/HorsemanSkilltree12/desc` · `_upgrade` | [Stability]이 ::validateCond[0].subCond[0].val(%):: 넘게 있으면 피해를 줍니다. | **안정이** ::validateCond[0].subCond[0].val(%):: **이상인 상태로** 피해를 줍니다. |
+| `goal/HorsemanSkilltree12/desc` · `_upgrade` | [Stability]이 ::validateCond[0].subCond[0].val(%):: 넘게 있으면 피해를 줍니다. | [Stability]이 ::validateCond[0].subCond[0].val(%):: **이상인 상태로** 피해를 줍니다. |
 | `goal/HorsemanSkilltree13/desc` · `_upgrade` | 인접한 적이 ::validateCond[0].subCond[0].val::명 이상**이면** 턴을 마칩니다. | **적** ::validateCond[0].subCond[0].val::명 **이상에게 인접한 상태로** 턴을 마칩니다. |
 | `goal/HorsemanSkilltree15/desc` · `_upgrade` | **전투를 중단하고** 적 한 명에게 인접한 상태로 턴을 마칩니다. | **교전하지 않은 채** 적 한 명에게 인접한 상태로 턴을 마칩니다. |
 | `goal/HorsemanSkilltree23/desc` · `_upgrade` | 한 라운드 동안 **최소** 적 ::validateCond[0].val::명에게 공격받습니다. | 한 라운드 동안 적 ::validateCond[0].val::명 **이상**에게 공격받습니다. |
 | `goal/HorsemanSkilltree25/desc` · `_upgrade` | … ::validateCond[0].subCond[0].val::개 이상 적용된 상태로 한 턴 이상을 **끝냅니다**. | … ::validateCond[0].subCond[0].val::개 이상 적용된 상태로 한 턴 이상을 **마칩니다**. |
 | `goal/HorsemanSkilltree31/desc` · `_upgrade` | 한 라운드 동안 ::validateCond[0].subCond[1].val::회 **넘게 타격받지 않습니다**. | 한 라운드 동안 ::validateCond[0].subCond[1].val::회 **이하로 타격받습니다**. |
-| `goal/HorsemanSkilltree32/desc` · `_upgrade` | [Stability]이 ::validateCond[0].subCond[0].subCond[0].val(%):: 미만인 상태로는 한 턴도 끝내지 않고 전투를 마칩니다. | 전투 동안 **안정이** ::validateCond[0].subCond[0].subCond[0].val(%):: 미만인 상태로는 **턴을 마치지 않습니다**. |
+| `goal/HorsemanSkilltree32/desc` · `_upgrade` | [Stability]이 ::validateCond[0].subCond[0].subCond[0].val(%):: 미만인 상태로는 한 턴도 끝내지 않고 전투를 마칩니다. | 전투 동안 [Stability]이 ::validateCond[0].subCond[0].subCond[0].val(%):: 미만인 상태로는 **턴을 마치지 않습니다**. |
 | `goal/HorsemanSkilltree35/desc` · `_upgrade` | … ::validateCond[0].subCond[0].val::가지 이상의 보너스 유형이 적용된 상태로 한 턴 이상을 **끝냅니다**. | … ::validateCond[0].subCond[0].val::가지 이상의 보너스 유형이 적용된 상태로 한 턴 이상을 **마칩니다**. |
 | `goal/HorsemanSkilltree4/desc` | 단일 공격으로 ::validateCond[0].val::**유닛을** 처치합니다. | 단일 공격으로 **유닛** ::validateCond[0].val::**명을** 처치합니다. |
 | `skill/MercilessHerald/desc` · `levels/line0/desc` | … ::percent_value1::**에 도달하면** … | … ::percent_value1:: **이하로 떨어지면** … |
