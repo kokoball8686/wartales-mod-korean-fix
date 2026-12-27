@@ -1,4 +1,4 @@
-# Wartales Korean Translation Fix (v3.6.0)
+# Wartales Korean Translation Fix (v3.6.1)
 
 **English** · [한국어](README.ko.md)
 
@@ -11,7 +11,7 @@ An unofficial patch that fixes **mistranslations, untranslated text, non-standar
 3. Tick this mod in the list and press **Apply Changes**.
 4. To revert, untick the mod in WTMM and press **Apply Changes**.
 
-> **Requires**: WTMM launcher · **Wartales v1.0.49997** (Knights of Fardensa) · package `korean-fix.zip` (v3.6.0, id `legbreaker.ko-fix3`, author `legbreaker`)
+> **Requires**: WTMM launcher · **Wartales v1.0.49997** (Knights of Fardensa) · package `korean-fix.zip` (v3.6.1, id `legbreaker.ko-fix3`, author `legbreaker`)
 
 ## What this mod is
 
@@ -19,14 +19,14 @@ An unofficial patch that fixes **mistranslations, untranslated text, non-standar
 |---|---|
 | Game | Wartales (Shiro Games) v1.0.49997 (Knights of Fardensa) |
 | Targets | `lang/export_ko.xml`, `lang/texts_ko.xml` and `data.cdb` inside `res.pak` |
-| Scale | `export_ko.xml` **1041 nodes** · `texts_ko.xml` **34 nodes** · `data.cdb` **10 skills** |
+| Scale | `export_ko.xml` **1046 nodes** · `texts_ko.xml` **35 nodes** · `data.cdb` **10 skills** |
 | Method | JACKOB `xmlMerge` (export/texts) + `cdbPatch` (data.cdb) — does not overwrite the game files, only replaces the **changed nodes** |
 | Requires | **WTMM** (latest recommended) |
-| Updated | 2026-12-20 (v3.6.0) |
+| Updated | 2026-12-27 (v3.6.1) |
 
 ## What it fixes
 
-Below is **everything that changed as of v3.6.0**. The *Before* column is the original game text, *After* is with this mod applied.
+Below is **everything that changed as of v3.6.1**. The *Before* column is the original game text, *After* is with this mod applied.
 Before/After values are the actual Korean strings.
 
 > Note: the *Before* column is the game text verbatim. Even where the original left a bracket-style particle like `을(를)`/`이(가)` after a `[token]`, the mod's tool computes the batchim of the token's **display name** and locks in the single correct particle, so the *After* (in-game) side always reads cleanly as `[token]을`/`[token]가`. (Only markers after runtime-variable spots — `::name::` placeholders, `<skill>…</skill>` tags — are kept as-is.)
@@ -1115,6 +1115,28 @@ The Horseman skill-tree goals had missing conditions, values and faction wording
 > All 100 rows above were confirmed against the in-game code (script) or the 9-language originals. Items already handled for the same reason (the "찢긴 상처" spacing, the "광란" max-Health reinforcement, and the "준비 완료" `%` duplication) were processed without new rows.
 > "Merciless Herald" (`skill/MercilessHerald`) triggers in code when **stability falls to 50% or below (25% for Lv2)** of the maximum, but the original and all nine localizations say "reaches", so the original itself disagrees with the code. The KO text faithfully followed the original and is not a mistranslation; only the **Korean** was adjusted to match the code ("or below"); the original and other languages are left untouched.
 
+### 12. Additional fixes in v3.6.1
+
+Six mistranslations found in **Rygel's Curse** DLC item and observation text. They were confirmed against the in-game code and the multilingual originals (EN·FR and seven more), bringing `export_ko.xml` from **1041 to 1046 nodes** and `texts_ko.xml` from **34 to 35 nodes** (`data.cdb` 10 is unchanged).
+
+| # | Type | Location | Before | After |
+|---|---|---|---|---|
+| 1 | texts | `ui/werewolvesLab/rest_research_detail` | 발견한 부대: | **부대가 발견한 것:** |
+| 2 | export | `element/A2SettingManager/dialog/MissionDescEndFight/text` | …**알로르**를 공격합니다. | …**아호르**를 공격합니다. |
+| 3 | export | `element/A2KnightAttacked/dialog/Start/text` | 삼림지가 시체들을 **재활용하기** 시작했습니다. | 삼림지가 시체들을 **거두어들이기** 시작했습니다. |
+| 4 | export | `skill/WerewolfGoodHearing/desc` | **매복 공격할 때**, … [Surprised]을 **보유하지 않습니다.** | **매복 공격을 당하면**, … [Surprised] **상태가 되지 않습니다.** |
+| 5 | export | `item/CenserLegendaryArenaA2/desc` | …두 개를 **약탈당하고** 나서, | …두 개를 **압수당하고** 나서, |
+| 6 | export | `item/Axe2HUncoRoyalKnights/desc` | …알라자르에서 **복수를 위해** 되살아났습니다. | …알라자르에서 **기세등등하게** 되살아났습니다. |
+
+**Why each was changed**
+
+- **① Rest report (field lab)** — the "discovered" heading on the rest-report screen. Of the nine languages only Korean reads "발견한 부대" (i.e. the troop *that was* discovered), swapping subject and object. Corrected to follow the original structure ("부대가 발견한 것" — *what the troop discovered*).
+- **② 알로르 → 아호르** — the name of Rygel's village. Eight other spots in the Korean text say `아호르`; only this line said `알로르` (FR original: `Ahor`).
+- **③ 재활용 → 거두어들이기** — the text shown when observing a corpse site on the map. The image is the forest "reclaiming and absorbing" the bodies, matching EN `reclaim` / FR `absorber` (to reclaim / absorb); '재활용' (recycling) carries a waste-disposal connotation and was off.
+- **④ Hypersensitive Hearing description** — the skill **name is fine**; only the **direction of the ambush** was fixed. `[Surprised]` is a status applied to the side that is *ambushed*, so it should read "when **ambushed** … does not become [Surprised]", not "when ambushing … does not hold [Surprised]" (EN `In case of an ambush` / FR `En cas d'embuscade`).
+- **⑤ Legendary censer** — the royal knights taking the censer is EN `confiscated` / FR `confisquer` (to confiscate), but Korean alone said '약탈' (loot). All nine languages use "confiscate".
+- **⑥ Royal Knights axe** — EN `back with a vengeance` (an idiom — "returning with renewed force") / FR `font leur grand retour` (a grand return) was translated literally as '복수' (revenge), which is wrong → **기세등등하게** ("in high spirits / with renewed vigour").
+
 ## How it is built & verified
 
 The mod is not hand-edited XML; patches are **generated automatically from a single rule table** that collects every change.
@@ -1158,7 +1180,8 @@ Untick the mod in WTMM and press **Apply Changes** to restore the original (vani
 | v3.4.0 | 2026-12-10 | Re-translated the Codex series — 28 entries. |
 | v3.5.0 | 2026-12-11 | Support for the new game version (v1.0.49836, Knights of Fardensa) — rebuilt against the new base (export 933) and re-confirmed 494 particle fixes. |
 | v3.5.1 | 2026-12-16 | Werewolf rest-warning mistranslation, Burning mastery description, 30 new mistranslations, insignia description, 10 skill tooltip statuses (data.cdb), Tules dative fix, and "장학생" → "대학생" naming fix (export 970 / texts 32 / data.cdb 10). |
-| **v3.6.0** | 2026-12-20 | Knights of Fardensa DLC & non-DLC skill mistranslations and behavior mismatches, "max Health" (최대) restoration, `%` duplication cleanup, Horseman skill-tree goal condition/wording fixes **and wording unification**, and "Merciless Herald" description correction (export 1041 / texts 34 / data.cdb 10). **Current version.** |
+| v3.6.0 | 2026-12-20 | Knights of Fardensa DLC & non-DLC skill mistranslations and behavior mismatches, "max Health" (최대) restoration, `%` duplication cleanup, Horseman skill-tree goal condition/wording fixes **and wording unification**, and "Merciless Herald" description correction (export 1041 / texts 34 / data.cdb 10). |
+| **v3.6.1** | 2026-12-27 | Six Rygel's Curse DLC mistranslations — rest-report "discovered" heading, village name `알로르`→`아호르`, corpse-observation `재활용`→`거두어들이기`, Hypersensitive Hearing ambush direction, censer `약탈`→`압수`, axe `복수`→`기세등등` (export 1046 / texts 35 / data.cdb 10). **Current version.** |
 
 ---
 
